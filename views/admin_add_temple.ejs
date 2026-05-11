@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>नया मन्दिर जोड़ें</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 15px; }
+        .form-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input, textarea, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+        label { font-weight: bold; color: #2c3e50; font-size: 14px; }
+        .btn-save { background: #3498db; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2 style="margin-top:0; color: #d35400;">➕ नया मन्दिर जोड़ें</h2>
+        <form action="/admin/add-temple" method="POST">
+            <label>मन्दिर का नाम</label>
+            <input type="text" name="name" placeholder="जैसे: सोमनाथ मन्दिर" required>
+
+            <label>लोकेशन (शहर, राज्य)</label>
+            <input type="text" name="location" placeholder="जैसे: वेरावल, गुजरात" required>
+
+            <label>Slug (URL के लिए - छोटा नाम)</label>
+            <input type="text" name="slug" placeholder="जैसे: somnath" required>
+
+            <label>इतिहास</label>
+            <textarea name="history" rows="3" placeholder="मन्दिर की महिमा लिखें..."></textarea>
+
+            <label>दर्शन का समय</label>
+            <input type="text" name="timings" placeholder="जैसे: सुबह 6 से रात 9 बजे तक">
+
+            <label>फोटो लिंक्स (Comma से अलग करें)</label>
+            <input type="text" name="images" placeholder="URL1, URL2, URL3">
+
+            <label>Live दर्शन URL (YouTube Embed Link)</label>
+            <input type="text" name="liveVideoUrl" placeholder="https://www.youtube.com/embed/...">
+
+            <label>संपर्क (पंडित जी/ट्रस्ट का नंबर)</label>
+            <input type="text" name="phone" placeholder="9876543210">
+
+            <hr>
+            <p style="font-weight: bold;">✅ उपलब्ध सेवाएं चुनें:</p>
+            <label><input type="checkbox" name="vipDarshan" value="true"> VIP दर्शन</label><br>
+            <label><input type="checkbox" name="prasadDelivery" value="true"> प्रसाद होम-डिलीवरी</label><br>
+            <label><input type="checkbox" name="onlineDonation" value="true"> ऑनलाइन दान (E-Hundi)</label>
+
+            <button type="submit" class="btn-save">मन्दिर सेव करें</button>
+        </form>
+        <a href="/admin" style="display: block; text-align: center; margin-top: 15px; color: #7f8c8d; text-decoration: none;">← वापस एडमिन पैनल</a>
+    </div>
+</body>
+</html>

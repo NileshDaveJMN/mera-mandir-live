@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मन्दिर की जानकारी सुधारें</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f4f7f6; }
+        .form-card { background: white; padding: 20px; border-radius: 10px; max-width: 500px; margin: auto; }
+        input, textarea, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background: #27ae60; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; font-weight: bold; font-size: 16px; margin-top: 10px; }
+        label { font-weight: bold; color: #2c3e50; font-size: 14px; margin-top: 10px; display: block; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2>📝 मन्दिर की जानकारी सुधारें</h2>
+        <form action="/admin/edit-temple/<%= temple.slug %>" method="POST">
+            <label>मन्दिर का नाम और लोकेशन:</label>
+            <input type="text" name="name" value="<%= temple.name %>" required>
+            <input type="text" name="location" value="<%= temple.location %>" required>
+            
+            <label>इतिहास और समय:</label>
+            <textarea name="history" rows="4"><%= temple.history %></textarea>
+            <input type="text" name="timings" value="<%= temple.timings %>" placeholder="दर्शन का समय">
+            
+            <label>📸 फोटो गैलरी (लिंक्स को कोमा , लगाकर लिखें):</label>
+            <input type="text" name="images" value="<%= temple.images && temple.images.length > 0 ? temple.images.join(', ') : (temple.image || '') %>" placeholder="Image URL 1, Image URL 2...">
+            <label>🔴 Live Darshan (YouTube Embed Link):</label>
+<input type="text" name="liveVideoUrl" value="<%= temple.liveVideoUrl || '' %>" placeholder="Jaise: https://www.youtube.com/embed/LIVE_ID">
+
+            <label>📞 संपर्क (पंडित जी/ट्रस्ट का नंबर):</label>
+            <input type="text" name="phone" value="<%= temple.contact ? temple.contact.phone : '' %>" placeholder="जैसे: +91-9876543210">
+            
+            <label>🏨 आस-पास के होटल्स (कोमा लगाकर):</label>
+            <input type="text" name="hotels" value="<%= temple.facilities && temple.facilities.hotels ? temple.facilities.hotels.join(', ') : '' %>" placeholder="Hotel Shiva, Hotel Sagar...">
+
+            <hr style="border: 1px solid #eee; margin: 20px 0;">
+            <h3 style="color: #e67e22;">विशेष सेवाएं (उपलब्धता सेट करें)</h3>
+
+            <label>🎟️ वीआईपी दर्शन (VIP Darshan):</label>
+            <select name="vipDarshan">
+                <option value="true" <%= temple.servicesOptions && temple.servicesOptions.vipDarshan ? 'selected' : '' %>>हाँ (Available)</option>
+                <option value="false" <%= temple.servicesOptions && !temple.servicesOptions.vipDarshan ? 'selected' : '' %>>नहीं (Not Available)</option>
+            </select>
+
+            <label>📦 प्रसाद डिलीवरी (Prasad Delivery):</label>
+            <select name="prasadDelivery">
+                <option value="true" <%= temple.servicesOptions && temple.servicesOptions.prasadDelivery ? 'selected' : '' %>>हाँ (Available)</option>
+                <option value="false" <%= temple.servicesOptions && !temple.servicesOptions.prasadDelivery ? 'selected' : '' %>>नहीं (Not Available)</option>
+            </select>
+
+            <label>🙏 ऑनलाइन डोनेशन (e-Hundi):</label>
+            <select name="onlineDonation">
+                <option value="true" <%= temple.servicesOptions && temple.servicesOptions.onlineDonation ? 'selected' : '' %>>हाँ (Available)</option>
+                <option value="false" <%= temple.servicesOptions && !temple.servicesOptions.onlineDonation ? 'selected' : '' %>>नहीं (Not Available)</option>
+            </select>
+<hr style="border: 1px solid #eee; margin: 20px 0;">
+<h3 style="color: #27ae60;">🕉️ विशेष पूजा अनुष्ठान जोड़ें</h3>
+<p style="font-size: 12px; color: #666;">लिखने का तरीका: <b>पूजा का नाम | विवरण | भेंट (Price)</b> (हर पूजा नई लाइन में लिखें)</p>
+
+<% 
+    // डेटाबेस में पहले से सेव पूजा को टेक्स्ट में बदलना ताकि बॉक्स खाली न दिखे
+    let poojaText = '';
+    if(temple.poojas && temple.poojas.length > 0) {
+        poojaText = temple.poojas.map(p => p.name + ' | ' + p.description + ' | ' + p.price).join('\n');
+    }
+%>
+<textarea name="poojasData" rows="5" placeholder="रुद्राभिषेक | भगवान शिव का अभिषेक | 501&#10;मंगला आरती | सुबह 4 बजे की आरती | 100"><%= poojaText %></textarea>
+
+            <button type="submit">जानकारी अपडेट करें</button>
+        </form>
+    </div>
+</body>
+</html>

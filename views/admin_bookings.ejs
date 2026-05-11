@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>All Bookings - Admin Panel</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 20px; background: #ecf0f1; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 5px solid #e74c3c; }
+        .temple-name { color: #e74c3c; font-weight: bold; font-size: 18px; margin: 0 0 5px 0; }
+        .service-name { color: #2c3e50; font-size: 16px; margin: 0 0 10px 0; }
+        .detail { font-size: 14px; color: #555; margin: 3px 0; }
+        .status-badge { background: #f39c12; color: white; padding: 3px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2 style="margin: 0;">📋 प्राप्त बुकिंग्स</h2>
+        <a href="/admin" style="text-decoration: none; color: #3498db; font-weight: bold;">← Back</a>
+    </div>
+
+    <% if (bookings && bookings.length > 0) { %>
+        <% bookings.forEach(booking => { %>
+            <div class="card">
+                <h3 class="temple-name"><%= booking.templeName %></h3>
+                <p class="service-name">🙏 <%= booking.serviceName %> (₹<%= booking.price %>)</p>
+                <div style="background: #f9f9f9; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                    <p class="detail">👤 <b>भक्त:</b> <%= booking.userName %> <% if(booking.gotra) { %>(गोत्र: <%= booking.gotra %>)<% } %></p>
+                    <p class="detail">📞 <b>संपर्क:</b> <a href="tel:<%= booking.phone %>" style="color: #2980b9;"><%= booking.phone %></a></p>
+                    <p class="detail">📅 <b>तारीख:</b> <%= booking.bookingDate.toLocaleDateString('hi-IN') %></p>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="status-badge"><%= booking.status %></span>
+                    <span style="font-size: 11px; color: #aaa;">Booked on: <%= booking.createdAt.toLocaleDateString('hi-IN') %></span>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p style="text-align: center; color: #7f8c8d; margin-top: 50px;">अभी तक कोई बुकिंग प्राप्त नहीं हुई है।</p>
+    <% } %>
+</body>
+</html>

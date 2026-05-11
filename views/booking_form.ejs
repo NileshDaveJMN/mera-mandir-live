@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>बुकिंग - <%= temple.name %></title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; background: #f4f7f6; }
+        .booking-container { max-width: 500px; margin: auto; background: white; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+        .header { text-align: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
+        .header h2 { color: #d35400; margin: 0; }
+        .service-info { background: #fff5e6; padding: 15px; border-radius: 8px; border: 1px solid #ffe0b3; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #2c3e50; }
+        input { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
+        .btn-confirm { background: #27ae60; color: white; border: none; padding: 15px; width: 100%; border-radius: 5px; font-weight: bold; font-size: 18px; margin-top: 30px; cursor: pointer; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #7f8c8d; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <div class="header">
+            <h2>🙏 बुकिंग विवरण</h2>
+            <p><%= temple.name %></p>
+        </div>
+
+        <div class="service-info">
+            <strong>सेवा:</strong> <%= serviceName %><br>
+            <strong>भेंट (Price):</strong> ₹<%= price %>
+        </div>
+
+        <form action="/book/<%= temple.slug %>" method="POST">
+            <input type="hidden" name="serviceName" value="<%= serviceName %>">
+            <input type="hidden" name="price" value="<%= price %>">
+
+            <label>आपका शुभ नाम *</label>
+            <input type="text" name="userName" placeholder="अपना नाम लिखें" required>
+
+            <label>मोबाइल नंबर *</label>
+            <input type="tel" name="phone" placeholder="9876543210" required>
+
+            <label>आपका गोत्र (वैकल्पिक)</label>
+            <input type="text" name="gotra" placeholder="जैसे: कश्यप, भारद्वाज">
+
+            <label>दर्शन/पूजा की तारीख *</label>
+            <input type="date" name="bookingDate" required>
+
+            <button type="submit" class="btn-confirm">बुकिंग पक्की करें</button>
+            <a href="/mandir/<%= temple.slug %>" class="back-link">← वापस जाएँ</a>
+        </form>
+    </div>
+</body>
+</html>
