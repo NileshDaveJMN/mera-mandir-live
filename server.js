@@ -64,7 +64,7 @@ app.post('/book/direct-booking', async (req, res) => {
     try {
         const { userName, phone, gotra, bookingDate, serviceName, price } = req.body;
         await Booking.create({ userName, phone, gotra, bookingDate, templeName: "वैदिक स्टोर", serviceName, price: Number(price) });
-        res.send(`<div style="text-align:center; padding:50px;"><h1>✅ बुकिंग दर्ज हो गई!</h1><a href="/">होम पेज</a></div>`);
+        res.render('success', { redirectUrl: '/' }); // 🚀 यहाँ बदलाव हुआ है
     } catch (err) { res.send("Error: " + err.message); }
 });
 
@@ -73,9 +73,10 @@ app.post('/book/:templeSlug', async (req, res) => {
         const { userName, phone, gotra, bookingDate, serviceName, price } = req.body;
         const temple = await Temple.findOne({ slug: req.params.templeSlug });
         await Booking.create({ userName, phone, gotra, bookingDate, templeName: temple.name, serviceName, price: Number(price) });
-        res.send(`<div style="text-align:center; padding:50px;"><h1>✅ बुकिंग दर्ज हो गई!</h1><a href="/mandir/${req.params.templeSlug}">वापस जाएँ</a></div>`);
+        res.render('success', { redirectUrl: '/mandir/' + req.params.templeSlug }); // 🚀 यहाँ बदलाव हुआ है
     } catch (err) { res.send("Error: " + err.message); }
 });
+
 
 // ==========================================
 // 🛠️ ADMIN ROUTES (एडमिन पैनल)
