@@ -1,25 +1,92 @@
-<div style="background: #fff; padding: 10px 20px; display: flex; align-items: center; border-bottom: 1px solid #ddd;">
-    <a href="/" style="text-decoration: none; color: #333; font-size: 18px;">⬅</a>
-    <h3 style="margin: 0 auto; color: #d35400;"><%= temple.name %></h3>
-</div>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta charset="UTF-8">
+    <title><%= temple.name %> - त्रिकाल दर्शन</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; background: #f4f7f6; }
+        .navbar-back { background: #fff; padding: 10px 15px; display: flex; align-items: center; border-bottom: 1px solid #ddd; position: sticky; top:0; z-index:100; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0; }
+        .tab-bar { display: flex; background: #fff; border-bottom: 1px solid #ddd; }
+        .tab-btn { flex: 1; padding: 15px; border: none; background: none; font-weight: bold; color: #777; cursor: pointer; }
+        .tab-btn.active { color: #d35400; border-bottom: 3px solid #d35400; }
+        .tab-content { display: none; padding: 20px; }
+        .tab-content.active { display: block; }
+        .card { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .btn-book { background: #27ae60; color: #fff; padding: 10px; border-radius: 5px; border: none; font-weight: bold; width: 100%; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="navbar-back">
+        <a href="/" style="text-decoration: none; font-size: 24px; color: #333;">⬅</a>
+        <h3 style="margin: 0 auto; color: #d35400;"><%= temple.name %></h3>
+    </div>
 
-<div id="services" class="tab-content">
-    <div class="card" style="border-left: 5px solid #27ae60;">
+    <% if (temple.liveVideoUrl && temple.liveVideoUrl.trim() !== '') { %>
+        <div class="video-container">
+            <iframe src="<%= temple.liveVideoUrl %>" allowfullscreen></iframe>
+        </div>
+    <% } else if (temple.images && temple.images.length > 0) { %>
+        <img src="<%= temple.images[0] %>" style="width: 100%; height: 250px; object-fit: cover;">
+    <% } else { %>
+        <img src="https://images.unsplash.com/photo-1544015759-24765353e34b?auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 250px; object-fit: cover;">
+    <% } %>
+
+    <div class="tab-bar">
+        <button class="tab-btn active" onclick="openTab('info', this)">विवरण</button>
+        <button class="tab-btn" onclick="openTab('pooja', this)">सेवाएं</button>
+    </div>
+
+    <div id="info" class="tab-content active">
+        <div class="card">
+            <h3>📜 मन्दिर इतिहास</h3>
+            <p style="line-height: 1.6;"><%= temple.history || 'इस मन्दिर का इतिहास जल्द ही अपडेट किया जाएगा।' %></p>
+            <p><strong>🕒 दर्शन का समय:</strong> <%= temple.timings || 'उपलब्ध नहीं' %></p>
+            <% if(temple.contact && temple.contact.phone) { %>
+                <p><strong>📞 संपर्क:</strong> <a href="tel:<%= temple.contact.phone %>"><%= temple.contact.phone %></a></p>
+            <% } %>
+        </div>
+    </div>
+
+    <div id="pooja" class="tab-content">
         <h3>🙏 ऑनलाइन पूजा बुकिंग</h3>
-        <p>मन्दिर के विद्वान पंडितों द्वारा आपके नाम से संकल्प और पूजा।</p>
-        <% if(temple.poojas && temple.poojas.length > 0) { %>
-            <% temple.poojas.forEach(p => { %>
-                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding: 10px 0;">
-                    <span><%= p.name %> (₹<%= p.price %>)</span>
-                    <a href="/book/<%= temple.slug %>?service=<%= p.name %>&price=<%= p.price %>" class="btn-book" style="padding: 5px 10px; font-size: 12px;">बुक करें</a>
+        <p style="font-size: 13px; color: #666;">मन्दिर के विद्वान पंडितों द्वारा आपके नाम से संकल्प और पूजा।</p>
+        
+        <% if(poojas && poojas.length > 0) { %>
+            <% poojas.forEach(p => { %>
+                <div class="card" style="border-left: 4px solid #27ae60;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong style="font-size: 16px;"><%= p.name %></strong>
+                            <div style="font-size: 14px; color: #27ae60; font-weight: bold;">भेंट: ₹<%= p.price %></div>
+                        </div>
+                        <a href="/book/<%= temple.slug %>?service=<%= encodeURIComponent(p.name) %>&price=<%= p.price %>" class="btn-book" style="width: auto; padding: 8px 15px;">बुक करें</a>
+                    </div>
                 </div>
             <% }) %>
+        <% } else { %>
+            <p style="text-align: center; color: #e74c3c; font-weight: bold; margin-top: 20px;">अभी कोई विशेष पूजा उपलब्ध नहीं है।</p>
         <% } %>
+
+        <div class="card" style="background: #fdf2f2; border-left: 4px solid #8e44ad; margin-top: 30px;">
+            <h4 style="margin:0; color: #8e44ad;">💎 वैदिक स्टोर</h4>
+            <p style="font-size: 13px;">सिद्ध रुद्राक्ष और राशि रत्न यहाँ से प्राप्त करें।</p>
+            <a href="/store" style="display: block; text-align: center; background: #8e44ad; color: white; padding: 10px; border-radius: 5px; text-decoration: none; margin-top: 10px;">स्टोर पर जाएँ ➔</a>
+        </div>
     </div>
 
-    <div class="card" style="border-left: 5px solid #8e44ad; margin-top: 20px;">
-        <h3 style="color: #8e44ad;">💎 राशि रत्न एवं यंत्र</h3>
-        <p>क्या आप अपनी समस्या के लिए सही रत्न ढूंढ रहे हैं?</p>
-        <a href="/store" style="display: block; text-align: center; background: #8e44ad; color: white; padding: 10px; border-radius: 5px; text-decoration: none;">वैदिक स्टोर देखें ➔</a>
-    </div>
-</div>
+    <script>
+        function openTab(tabName, btn) {
+            var i, content, tabs;
+            content = document.getElementsByClassName("tab-content");
+            for (i = 0; i < content.length; i++) content[i].classList.remove("active");
+            tabs = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+            document.getElementById(tabName).classList.add("active");
+            btn.classList.add("active");
+        }
+    </script>
+</body>
+</html>
