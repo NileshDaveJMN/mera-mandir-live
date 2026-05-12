@@ -1,19 +1,30 @@
-<style>
-    .booking-card { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; }
-    .input-group { margin-bottom: 20px; }
-    .input-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
-    .input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
-    .price-badge { background: #fff5e6; color: #d35400; padding: 10px; border-radius: 8px; font-weight: bold; display: inline-block; margin-bottom: 20px; }
-</style>
-
-<div class="booking-container">
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>संकल्प एवं बुकिंग - त्रिकाल दर्शन</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 15px; }
+        .booking-card { background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; max-width: 500px; margin: auto; }
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
+        .input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+        .price-badge { background: #fff5e6; color: #d35400; padding: 10px; border-radius: 8px; font-weight: bold; display: inline-block; margin-bottom: 20px; width: 100%; text-align: center; box-sizing: border-box; }
+        .btn-confirm { background: #d35400; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-weight: bold; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
     <div class="booking-card">
-        <h2 style="color: #d35400; text-align: center;">🙏 संकल्प एवं बुकिंग</h2>
+        <h2 style="color: #d35400; text-align: center; margin-top: 0;">🙏 संकल्प एवं बुकिंग</h2>
         <p style="text-align: center; color: #777;">मन्दिर: <strong><%= temple.name %></strong></p>
         
         <div class="price-badge">सेवा: <%= serviceName %> | राशि: ₹<%= price %></div>
 
         <form action="/book/<%= temple.slug %>" method="POST">
+            <input type="hidden" name="serviceName" value="<%= serviceName %>">
+            <input type="hidden" name="price" value="<%= price %>">
+
             <div class="input-group">
                 <label>यजमान का नाम *</label>
                 <input type="text" name="userName" placeholder="पूरा नाम लिखें" required>
@@ -24,19 +35,16 @@
             </div>
             <div class="input-group">
                 <label>गोत्र</label>
-                <input type="text" name="gotra" placeholder="यदि ज्ञात हो">
+                <input type="text" name="gotra" placeholder="यदि ज्ञात हो तो लिखें">
             </div>
             <div class="input-group">
                 <label>पूजा की तिथि *</label>
                 <input type="date" name="bookingDate" required>
             </div>
 
-            <div style="font-size: 12px; color: #888; margin-bottom: 15px;">
-                <input type="checkbox" required> मैं नियमों और शर्तों से सहमत हूँ।
-            </div>
-
-            <button type="submit" class="btn-confirm" style="width: 100%; cursor: pointer;">बुकिंग पक्की करें ➔</button>
+            <button type="submit" class="btn-confirm">बुकिंग पक्की करें ➔</button>
         </form>
-        <a href="/mandir/<%= temple.slug %>" class="back-link">⬅ वापस मन्दिर पेज पर</a>
+        <a href="/mandir/<%= temple.slug %>" style="display: block; text-align: center; margin-top: 15px; color: #7f8c8d; text-decoration: none;">← वापस मन्दिर पेज</a>
     </div>
-</div>
+</body>
+</html>
