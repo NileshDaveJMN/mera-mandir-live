@@ -1,20 +1,52 @@
-<% if (poojas && poojas.length > 0) { %>
-    <% poojas.forEach(function(pooja) { %>
-        <div class="card">
-            <h3><%= pooja.name %></h3>
-            <span class="price">₹<%= pooja.price %></span>
-            <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= pooja.name %> book karni hai." class="btn">अभी बुक करें ➔</a>
-        </div>
-    <% }); %>
-<% } %>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>वैदिक स्टोर - त्रिकाल दर्शन</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
+        .navbar { background: #2c3e50; padding: 15px; display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .navbar a { color: white; text-decoration: none; font-size: 20px; font-weight: bold; margin-right: 15px; }
+        .container { padding: 20px; max-width: 600px; margin: auto; }
+        .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; border-left: 5px solid #e67e22; }
+        .btn-wa { display: block; padding: 12px; background: #25D366; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; text-align: center; margin-top: 10px; }
+        .price { color: #c0392b; font-size: 18px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">⬅</a>
+        <h3 style="margin: 0; color: white;">🛒 वैदिक स्टोर</h3>
+    </div>
 
-<h2 style="color: #8e44ad; margin-top: 40px;">💎 प्रमाणित भाग्य रत्न</h2>
-<% if (stones && stones.length > 0) { %>
-    <% stones.forEach(function(stone) { %>
-        <div class="card" style="border-left-color: #8e44ad;">
-            <h3><%= stone.name %></h3>
-            <p>🪐 स्वामी: <%= stone.rulingPlanet %></p>
-            <a href="https://wa.me/918000096571?text=Jay Shri Mahakal, Mujhe <%= stone.name %> kharidna hai." class="btn" style="background: #8e44ad;">अभी खरीदें ➔</a>
-        </div>
-    <% }); %>
-<% } %>
+    <div class="container">
+        <h3 style="color: #2c3e50;">🙏 विशेष पूजा सेवाएं</h3>
+        <% if (poojas && poojas.length > 0) { %>
+            <% poojas.forEach(function(p) { %>
+                <div class="card" style="border-left-color: #27ae60;">
+                    <h3 style="margin:0;"><%= p.name %></h3>
+                    <div class="price">₹<%= p.price %></div>
+                    <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= p.name %> book karni hai." target="_blank" class="btn-wa">WhatsApp पर बुकिंग करें</a>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p>अभी कोई पूजा उपलब्ध नहीं है।</p>
+        <% } %>
+
+        <h3 style="color: #8e44ad; margin-top: 30px;">💎 प्रमाणित भाग्य रत्न</h3>
+        <% if (stones && stones.length > 0) { %>
+            <% stones.forEach(function(s) { %>
+                <div class="card" style="border-left-color: #8e44ad;">
+                    <h3 style="margin:0;"><%= s.name %></h3>
+                    <p style="margin:5px 0; font-size: 13px;">🪐 ग्रह: <%= s.rulingPlanet %></p>
+                    <div class="price" style="color: #8e44ad;">₹<%= s.price %></div>
+                    <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= s.name %> kharidna hai." target="_blank" class="btn-wa" style="background: #8e44ad;">अभी खरीदें ➔</a>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p>अभी कोई रत्न उपलब्ध नहीं है।</p>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -8,19 +8,19 @@
         body { font-family: 'Segoe UI', sans-serif; background-color: #f8f9fa; margin: 0; padding: 0; }
         .navbar { background: #2c3e50; padding: 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
         .navbar a { color: white; text-decoration: none; font-size: 16px; font-weight: bold; }
-        .hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://source.unsplash.com/1600x900/?temple,india'); height: 200px; background-size: cover; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1544015759-24765353e34b?auto=format&fit=crop&w=800&q=80'); height: 180px; background-size: cover; display: flex; align-items: center; justify-content: center; color: white; text-align: center; }
         .container { padding: 20px; }
-        .temple-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 20px; }
-        .temple-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .btn-store { display: block; background: #8e44ad; color: white; text-align: center; padding: 15px; margin: 20px; border-radius: 10px; text-decoration: none; font-weight: bold; }
+        .temple-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 15px; }
+        .temple-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        .btn-store { display: block; background: linear-gradient(45deg, #8e44ad, #9b59b6); color: white; text-align: center; padding: 15px; margin: 20px; border-radius: 12px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(142, 68, 173, 0.3); }
     </style>
 </head>
 <body>
     <div class="navbar">
         <a href="/" style="color: #f1c40f; font-size: 20px;">🕉️ त्रिकाल दर्शन</a>
         <div>
-            <a href="/store" style="margin-left: 15px;">🛍️ स्टोर</a>
-            <a href="/admin" style="margin-left: 15px; font-size: 12px; opacity: 0.7;">⚙️</a>
+            <a href="/store" style="margin-right: 15px;">🛍️ स्टोर</a>
+            <a href="/admin" style="font-size: 12px; opacity: 0.7;">⚙️</a>
         </div>
     </div>
 
@@ -29,15 +29,15 @@
     </div>
 
     <div class="container">
-        <h3>🏛️ प्रसिद्ध मन्दिर</h3>
+        <h3 style="color: #d35400;">🏛️ प्रसिद्ध मन्दिर दर्शन</h3>
         <div class="temple-grid">
-            <% if(temples.length > 0) { %>
+            <% if(temples && temples.length > 0) { %>
                 <% temples.forEach(t => { %>
                     <div class="temple-card">
-                        <img src="<%= t.image %>" style="width: 100%; height: 100px; object-fit: cover;">
-                        <div style="padding: 10px;">
-                            <h4 style="margin:0;"><%= t.name %></h4>
-                            <a href="/mandir/<%= t.slug %>" style="color: #e67e22; text-decoration: none; font-size: 14px; font-weight: bold;">दर्शन करें ➔</a>
+                        <img src="<%= (t.images && t.images.length > 0 && t.images[0].trim() !== '') ? t.images[0] : 'https://images.unsplash.com/photo-1544015759-24765353e34b?auto=format&fit=crop&w=400&q=80' %>" style="width: 100%; height: 110px; object-fit: cover; background: #ddd;">
+                        <div style="padding: 10px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                            <h4 style="margin:0; font-size: 14px;"><%= t.name %></h4>
+                            <a href="/mandir/<%= t.slug %>" style="color: #e67e22; text-decoration: none; font-size: 13px; font-weight: bold; margin-top: 8px;">दर्शन करें ➔</a>
                         </div>
                     </div>
                 <% }) %>
@@ -46,7 +46,7 @@
 
         <a href="/store" class="btn-store">
             💎 सिद्ध रत्न एवं रुद्राक्ष स्टोर ➔
-            <p style="margin: 5px 0 0 0; font-size: 12px; font-weight: normal;">अपनी राशि अनुसार रत्न प्राप्त करें</p>
+            <div style="font-weight: normal; font-size: 11px; margin-top: 5px;">अपनी राशि अनुसार प्रमाणित रत्न प्राप्त करें</div>
         </a>
     </div>
 </body>

@@ -6,7 +6,11 @@
     <title><%= temple.name %> - त्रिकाल दर्शन</title>
     <style>
         body { font-family: sans-serif; margin: 0; padding: 0; background: #f4f7f6; }
-        .navbar-back { background: #fff; padding: 10px 15px; display: flex; align-items: center; border-bottom: 1px solid #ddd; position: sticky; top:0; z-index:100; }
+        .navbar-back { background: #fff; padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #ddd; position: sticky; top:0; z-index:100; height: 25px; }
+        
+        /* 🚀 यह कोड वीडियो को ऊपर चिपका कर रखेगा */
+        .sticky-video-wrapper { position: sticky; top: 56px; z-index: 99; background: #000; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        
         .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0; }
         .tab-bar { display: flex; background: #fff; border-bottom: 1px solid #ddd; }
@@ -20,19 +24,21 @@
 </head>
 <body>
     <div class="navbar-back">
-        <a href="/" style="text-decoration: none; font-size: 24px; color: #333;">⬅</a>
-        <h3 style="margin: 0 auto; color: #d35400;"><%= temple.name %></h3>
+        <a href="/" style="text-decoration: none; font-size: 24px; color: #333; margin-right: 15px;">⬅</a>
+        <h3 style="margin: 0; color: #d35400; font-size: 16px;"><%= temple.name %></h3>
     </div>
 
-    <% if (temple.liveVideoUrl && temple.liveVideoUrl.trim() !== '') { %>
-        <div class="video-container">
-            <iframe src="<%= temple.liveVideoUrl %>" allowfullscreen></iframe>
-        </div>
-    <% } else if (temple.images && temple.images.length > 0) { %>
-        <img src="<%= temple.images[0] %>" style="width: 100%; height: 250px; object-fit: cover;">
-    <% } else { %>
-        <img src="https://images.unsplash.com/photo-1544015759-24765353e34b?auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 250px; object-fit: cover;">
-    <% } %>
+    <div class="sticky-video-wrapper">
+        <% if (temple.liveVideoUrl && temple.liveVideoUrl.trim() !== '') { %>
+            <div class="video-container">
+                <iframe src="<%= temple.liveVideoUrl %>" allowfullscreen></iframe>
+            </div>
+        <% } else if (temple.images && temple.images.length > 0) { %>
+            <img src="<%= temple.images[0] %>" style="width: 100%; height: 250px; object-fit: cover;">
+        <% } else { %>
+            <img src="https://images.unsplash.com/photo-1544015759-24765353e34b?auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 250px; object-fit: cover;">
+        <% } %>
+    </div>
 
     <div class="tab-bar">
         <button class="tab-btn active" onclick="openTab('info', this)">विवरण</button>
@@ -44,15 +50,11 @@
             <h3>📜 मन्दिर इतिहास</h3>
             <p style="line-height: 1.6;"><%= temple.history || 'इस मन्दिर का इतिहास जल्द ही अपडेट किया जाएगा।' %></p>
             <p><strong>🕒 दर्शन का समय:</strong> <%= temple.timings || 'उपलब्ध नहीं' %></p>
-            <% if(temple.contact && temple.contact.phone) { %>
-                <p><strong>📞 संपर्क:</strong> <a href="tel:<%= temple.contact.phone %>"><%= temple.contact.phone %></a></p>
-            <% } %>
         </div>
     </div>
 
     <div id="pooja" class="tab-content">
         <h3>🙏 ऑनलाइन पूजा बुकिंग</h3>
-        <p style="font-size: 13px; color: #666;">मन्दिर के विद्वान पंडितों द्वारा आपके नाम से संकल्प और पूजा।</p>
         
         <% if(poojas && poojas.length > 0) { %>
             <% poojas.forEach(p => { %>
@@ -67,12 +69,11 @@
                 </div>
             <% }) %>
         <% } else { %>
-            <p style="text-align: center; color: #e74c3c; font-weight: bold; margin-top: 20px;">अभी कोई विशेष पूजा उपलब्ध नहीं है।</p>
+            <p style="text-align: center; color: #e74c3c;">अभी कोई पूजा उपलब्ध नहीं है।</p>
         <% } %>
 
         <div class="card" style="background: #fdf2f2; border-left: 4px solid #8e44ad; margin-top: 30px;">
             <h4 style="margin:0; color: #8e44ad;">💎 वैदिक स्टोर</h4>
-            <p style="font-size: 13px;">सिद्ध रुद्राक्ष और राशि रत्न यहाँ से प्राप्त करें।</p>
             <a href="/store" style="display: block; text-align: center; background: #8e44ad; color: white; padding: 10px; border-radius: 5px; text-decoration: none; margin-top: 10px;">स्टोर पर जाएँ ➔</a>
         </div>
     </div>
