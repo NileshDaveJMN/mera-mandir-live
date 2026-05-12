@@ -146,7 +146,13 @@ app.post('/admin/edit-temple/:slug', async (req, res) => {
 });
 
 // --- पूजा मैनेजमेंट ---
-app.get('/admin/add-pooja', (req, res) => res.render('admin_add_pooja'));
+
+app.get('/admin/add-pooja', async (req, res) => {
+    try {
+        const temples = await Temple.find().sort({ name: 1 }); // मन्दिरों की लिस्ट निकाली
+        res.render('admin_add_pooja', { temples }); // लिस्ट को पेज पर भेज दिया
+    } catch (err) { res.send("Error: " + err.message); }
+});
 
 app.post('/admin/add-pooja', async (req, res) => {
     try {
