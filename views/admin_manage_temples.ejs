@@ -1,39 +1,9 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-    <title>Manage Temples - Admin</title>
-    <style>
-        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; }
-        .temple-card { background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .btn-edit { background: #3498db; color: white; padding: 5px 15px; text-decoration: none; border-radius: 4px; font-size: 14px; }
-        .btn-delete { background: #e74c3c; color: white; border: none; padding: 5px 15px; border-radius: 4px; cursor: pointer; font-size: 14px; }
-    </style>
-</head>
-<body>
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h2>🏛️ मन्दिर मैनेजमेंट</h2>
-        <a href="/admin" style="text-decoration: none; color: #666;">← वापस</a>
+<body style="padding: 20px; font-family: sans-serif;">
+    <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="margin:0;">🏛️ मन्दिर मैनेजमेंट</h2>
+        <div>
+            <a href="/" target="_blank" style="text-decoration: none; background: #27ae60; color: white; padding: 8px 12px; border-radius: 5px; font-size: 14px;">👁️ साइट देखें</a>
+            <a href="/admin" style="margin-left: 10px; text-decoration: none; color: #666;">← डैशबोर्ड</a>
+        </div>
     </div>
-
-    <% if(temples.length > 0) { %>
-        <% temples.forEach(t => { %>
-            <div class="temple-card">
-                <div>
-                    <strong style="font-size: 18px;"><%= t.name %></strong>
-                    <p style="margin: 5px 0; color: #777; font-size: 12px;">Slug: <%= t.slug %></p>
-                </div>
-                <div style="display: flex; gap: 10px;">
-                    <a href="/admin/edit-temple/<%= t.slug %>" class="btn-edit">Edit</a>
-                    <form action="/admin/delete-temple/<%= t._id %>" method="POST" onsubmit="return confirm('क्या आप सच में डिलीट करना चाहते हैं?');">
-                        <button type="submit" class="btn-delete">Delete</button>
-                    </form>
-                </div>
-            </div>
-        <% }) %>
-    <% } else { %>
-        <p>कोई मन्दिर नहीं मिला।</p>
-    <% } %>
-</body>
-</html>
+    </body>

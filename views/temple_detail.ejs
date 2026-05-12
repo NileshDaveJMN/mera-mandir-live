@@ -1,240 +1,25 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-    <meta charset="UTF-8">
-    <title><%= temple.name %> - Mera Mandir</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background: #f4f7f6; color: #333; }
-        
-        /* 📸 Image Slider (Swipe Gallery) */
-        .image-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; background: #000; }
-        .image-slider a { flex-shrink: 0; width: 100vw; display: block; }
-        .image-slider img { width: 100%; height: 250px; object-fit: cover; scroll-snap-align: start; }
-        .slider-hint { text-align: center; font-size: 12px; color: #888; padding: 5px; background: #fff; margin: 0; }
+<div style="background: #fff; padding: 10px 20px; display: flex; align-items: center; border-bottom: 1px solid #ddd;">
+    <a href="/" style="text-decoration: none; color: #333; font-size: 18px;">⬅</a>
+    <h3 style="margin: 0 auto; color: #d35400;"><%= temple.name %></h3>
+</div>
 
-        /* 📱 Header */
-        .header { background: #fff; padding: 15px 20px; text-align: center; border-bottom: 1px solid #ddd; }
-        .header h1 { margin: 0; color: #d35400; font-size: 24px; }
-        .header p { margin: 5px 0 0; color: #7f8c8d; font-size: 14px; }
-
-        /* 📑 Tabs Menu */
-        .tabs { display: flex; background: #fff; border-bottom: 2px solid #eee; position: sticky; top: 0; z-index: 10; }
-        .tab-btn { flex: 1; padding: 12px 0; text-align: center; font-weight: bold; color: #7f8c8d; cursor: pointer; border-bottom: 3px solid transparent; font-size: 14px; }
-        .tab-btn.active { color: #e67e22; border-bottom: 3px solid #e67e22; }
-
-        /* 📄 Tab Content Area */
-        .tab-content { padding: 20px; display: none; background: #fff; min-height: 50vh; }
-        .tab-content.active { display: block; }
-
-        /* Cards & Elements */
-        .card { background: #fdfdfd; border: 1px solid #eee; border-radius: 8px; padding: 15px; margin-bottom: 15px; }
-        .badge { display: inline-block; padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; }
-        .badge.available { background: #d4efdf; color: #27ae60; }
-        .badge.unavailable { background: #ebedef; color: #7f8c8d; }
-        .btn-book { background: #27ae60; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; }
-
-        /* Form styling */
-        input, textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #bdc3c7; border-radius: 5px; box-sizing: border-box; }
-        .btn-submit { background: #3498db; color: white; border: none; padding: 10px; border-radius: 5px; width: 100%; font-weight: bold; cursor: pointer; }
-    </style>
-</head>
-<body>
-
-    <div class="image-slider">
-        <% 
-            let imgList = [];
-            if (temple.images && temple.images.length > 0) { imgList = temple.images; }
-            else if (temple.image) { imgList = [temple.image]; }
-            else { imgList = ['https://images.unsplash.com/photo-1599839619722-39751411ea63?w=800']; }
-        %>
-        <% imgList.forEach(img => { %>
-            <a href="<%= img %>" target="_blank"><img src="<%= img %>" alt="<%= temple.name %>"></a>
-        <% }) %>
-    </div>
-    <% if(imgList.length > 1) { %>
-        <p class="slider-hint">👉 फोटो बदलने के लिए खिसकाएं (Swipe)</p>
-    <% } %>
-
-    <div class="header">
-        <h1><%= temple.name %></h1>
-        <p>📍 <%= temple.location %></p>
-    </div>
-
-    <div class="tabs">
-        <div class="tab-btn" onclick="openTab('info', this)">🏛️ जानकारी</div>
-        <div class="tab-btn active" onclick="openTab('live', this)">🔴 Live</div>
-        <div class="tab-btn" onclick="openTab('services', this)">🙏 सेवाएं</div>
-        <div class="tab-btn" onclick="openTab('travel', this)">🚗 यात्रा</div>
-        <div class="tab-btn" onclick="openTab('community', this)">💬 कम्युनिटी</div>
-    </div>
-
-    <div id="info" class="tab-content ">
-        <div class="card">
-            <h3 style="margin-top:0;">इतिहास और महिमा</h3>
-            <p><%= temple.history %></p>
-        </div>
-        <div class="card">
-            <h3 style="margin-top:0;">दर्शन का समय</h3>
-            <p>⏰ <%= temple.timings %></p>
-        </div>
-        <div class="card">
-            <h3 style="margin-top:0;">सम्पर्क सूत्र</h3>
-            <% if(temple.contact && temple.contact.phone) { %>
-                <p>📞 <strong>पंडित जी / ट्रस्ट:</strong> <a href="tel:<%= temple.contact.phone %>" style="color:#d35400; font-weight:bold; text-decoration:none;"><%= temple.contact.phone %></a></p>
-            <% } else { %>
-                <p style="color:#888;">संपर्क जानकारी अभी उपलब्ध नहीं है।</p>
-            <% } %>
-        </div>
-    </div>
-
-        <div id="live" class="tab-content active">
-        <div class="card" style="padding: 0; overflow: hidden; background: #000;">
-            <% if(temple.liveVideoUrl) { %>
-                <iframe 
-    width="100%" 
-    height="250" 
-    src="<%= currentLiveUrl %>&autoplay=1&mute=1" 
-    frameborder="0" 
-    allow="autoplay; encrypted-media" 
-    allowfullscreen>
-</iframe>
-
-
-                <div style="padding: 15px; background: #fff;">
-                    <h4 style="margin:0; color: #e74c3c;">✨ सीधा प्रसारण (Live)</h4>
-                    <p style="font-size: 13px; color: #666; margin-bottom: 15px;">भगवान का आशीर्वाद घर बैठे प्राप्त करें।</p>
-                    
-                    <a href="https://www.youtube.com/results?search_query=<%= encodeURIComponent(temple.name + ' live darshan') %>&sp=EgJAAQ%253D%253D" 
-                       target="_blank" 
-                       style="display: block; background: #ff0000; color: white; text-align: center; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 4px 6px rgba(255,0,0,0.2);">
-                       📺 YouTube ऐप में स्पष्ट दर्शन करें
-                    </a>
-                </div>
-            <% } else { %>
-                <div style="padding: 40px 20px; text-align: center; background: #fff;">
-                    <p style="color: #888;">इस मन्दिर के लिए अभी Live Darshan उपलब्ध नहीं है।</p>
-                </div>
-            <% } %>
-        </div>
-    </div>
-
-
-    <div id="services" class="tab-content">
-        <div class="card">
-            <h3 style="margin-top:0; color: #27ae60;">विशेष पूजा अनुष्ठान</h3>
-            <% if (temple.poojas && temple.poojas.length > 0) { %>
-                <% temple.poojas.forEach(pooja => { %>
-                    <div style="border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px;">
-                        <strong style="font-size: 16px;"><%= pooja.name %></strong>
-                        <p style="font-size: 13px; color: #666; margin: 5px 0;"><%= pooja.description %></p>
-                        <span style="color: #d35400; font-weight: bold; display: block; margin-bottom: 10px;">भेंट: ₹<%= pooja.price %></span>
-                        
-                        <a href="/book/<%= temple.slug %>?service=<%= encodeURIComponent(pooja.name) %>&price=<%= pooja.price %>" style="text-decoration: none;">
-                            <button class="btn-book" style="margin-top: 0;">अभी बुक करें</button>
-                        </a>
-                    </div>
-                <% }) %>
-            <% } else { %>
-                <p style="color:#888;">अभी कोई विशेष पूजा ऑनलाइन उपलब्ध नहीं है।</p>
-            <% } %>
-        </div>
-
-        <div class="card">
-            <h3 style="margin-top:0;">अन्य मन्दिर सेवाएं</h3>
-            
-            <div style="margin-bottom: 20px;">
-                <strong style="display: block; margin-bottom: 5px;">🎟️ VIP दर्शन (VIP Pass)</strong>
-                <% if(temple.servicesOptions && temple.servicesOptions.vipDarshan) { %>
-                    <span class="badge available">सुविधा उपलब्ध है</span>
-                    <a href="/book/<%= temple.slug %>?service=VIP Darshan Pass&price=501" style="text-decoration: none; margin-left: 10px;">
-                        <button class="btn-book" style="background:#e67e22; padding:6px 12px; font-size:12px; width:auto; margin-top:0;">पास बुक करें</button>
-                    </a>
-                <% } else { %>
-                    <span class="badge unavailable">अभी यह सुविधा नहीं है</span>
-                <% } %>
-            </div>
-            
-            <div style="margin-bottom: 20px;">
-                <strong style="display: block; margin-bottom: 5px;">📦 प्रसाद होम-डिलीवरी</strong>
-                <% if(temple.servicesOptions && temple.servicesOptions.prasadDelivery) { %>
-                    <span class="badge available">सुविधा उपलब्ध है</span>
-                    <a href="/book/<%= temple.slug %>?service=Prasad Home Delivery&price=251" style="text-decoration: none; margin-left: 10px;">
-                        <button class="btn-book" style="background:#e67e22; padding:6px 12px; font-size:12px; width:auto; margin-top:0;">प्रसाद मंगवाएं</button>
-                    </a>
-                <% } else { %>
-                    <span class="badge unavailable">अभी यह सुविधा नहीं है</span>
-                <% } %>
-            </div>
-            
-            <div>
-                <strong style="display: block; margin-bottom: 5px;">🙏 ई-हुंडी (Online Donation)</strong>
-                <% if(temple.servicesOptions && temple.servicesOptions.onlineDonation) { %>
-                    <span class="badge available">सुविधा उपलब्ध है</span>
-                    <a href="#" style="text-decoration: none; margin-left: 10px;">
-                        <button class="btn-book" style="background:#e67e22; padding:6px 12px; font-size:12px; width:auto; margin-top:0;">दान करें</button>
-                    </a>
-                <% } else { %>
-                    <span class="badge unavailable">अभी यह सुविधा नहीं है</span>
-                <% } %>
-            </div>
-        </div>
-    </div>
-
-    <div id="travel" class="tab-content">
-        <div class="card">
-            <h3 style="margin-top:0; color: #2980b9;">🏨 आस-पास रुकने की व्यवस्था</h3>
-            <% if (temple.facilities && temple.facilities.hotels && temple.facilities.hotels.length > 0) { %>
-                <ul style="padding-left: 20px; color:#34495e;">
-                    <% temple.facilities.hotels.forEach(hotel => { %>
-                        <li><%= hotel %></li>
-                    <% }) %>
-                </ul>
-            <% } else { %>
-                <p style="color:#888;">होटल की जानकारी उपलब्ध नहीं है।</p>
-            <% } %>
-            <div style="text-align: center; margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px;">
-                <a href="#" style="color: #d35400; text-decoration: none; font-weight:bold; font-size:14px;">djbtravels पोर्टल पर होटल्स बुक करें ➔</a>
-            </div>
-        </div>
-    </div>
-
-    <div id="community" class="tab-content">
-        <div class="card" style="background: #ecf0f1; border:none;">
-            <h4 style="margin-top:0;">अपना अनुभव साझा करें:</h4>
-            <form action="/mandir/<%= temple.slug %>/comment" method="POST">
-                <input type="text" name="userName" placeholder="आपका शुभ नाम" required>
-                <textarea name="message" placeholder="मन्दिर के दर्शन का अनुभव..." required rows="3"></textarea>
-                <button type="submit" class="btn-submit">पोस्ट करें</button>
-            </form>
-        </div>
-        <h3 style="border-bottom: 2px solid #eee; padding-bottom: 5px;">भक्तों के अनुभव</h3>
-        <% if (temple.reviews && temple.reviews.length > 0) { %>
-            <% temple.reviews.reverse().forEach(review => { %>
-                <div style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
-                    <strong style="color: #e67e22;"><%= review.userName %></strong> 
-                    <span style="color: #7f8c8d; font-size: 12px;"> - <%= review.date.toLocaleDateString('hi-IN') %></span>
-                    <p style="margin: 5px 0; color: #34495e;"><%= review.message %></p>
+<div id="services" class="tab-content">
+    <div class="card" style="border-left: 5px solid #27ae60;">
+        <h3>🙏 ऑनलाइन पूजा बुकिंग</h3>
+        <p>मन्दिर के विद्वान पंडितों द्वारा आपके नाम से संकल्प और पूजा।</p>
+        <% if(temple.poojas && temple.poojas.length > 0) { %>
+            <% temple.poojas.forEach(p => { %>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; padding: 10px 0;">
+                    <span><%= p.name %> (₹<%= p.price %>)</span>
+                    <a href="/book/<%= temple.slug %>?service=<%= p.name %>&price=<%= p.price %>" class="btn-book" style="padding: 5px 10px; font-size: 12px;">बुक करें</a>
                 </div>
             <% }) %>
-        <% } else { %>
-            <p style="color: #7f8c8d;">अभी तक कोई अनुभव साझा नहीं किया गया है।</p>
         <% } %>
     </div>
 
-    <script>
-        function openTab(tabName, element) {
-            var contents = document.getElementsByClassName("tab-content");
-            for (var i = 0; i < contents.length; i++) {
-                contents[i].classList.remove("active");
-            }
-            var btns = document.getElementsByClassName("tab-btn");
-            for (var i = 0; i < btns.length; i++) {
-                btns[i].classList.remove("active");
-            }
-            document.getElementById(tabName).classList.add("active");
-            element.classList.add("active");
-        }
-    </script>
-</body>
-</html>
+    <div class="card" style="border-left: 5px solid #8e44ad; margin-top: 20px;">
+        <h3 style="color: #8e44ad;">💎 राशि रत्न एवं यंत्र</h3>
+        <p>क्या आप अपनी समस्या के लिए सही रत्न ढूंढ रहे हैं?</p>
+        <a href="/store" style="display: block; text-align: center; background: #8e44ad; color: white; padding: 10px; border-radius: 5px; text-decoration: none;">वैदिक स्टोर देखें ➔</a>
+    </div>
+</div>
