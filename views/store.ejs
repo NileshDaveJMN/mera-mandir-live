@@ -9,9 +9,10 @@
         .navbar { background: #2c3e50; padding: 15px; display: flex; align-items: center; position: sticky; top: 0; z-index: 1000; }
         .navbar a { color: white; text-decoration: none; font-size: 20px; font-weight: bold; margin-right: 15px; }
         .container { padding: 20px; max-width: 600px; margin: auto; }
-        .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; border-left: 5px solid #e67e22; }
-        .btn-wa { display: block; padding: 12px; background: #25D366; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; text-align: center; margin-top: 10px; }
-        .price { color: #c0392b; font-size: 18px; font-weight: bold; }
+        .card { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 20px; border-left: 5px solid #8e44ad; }
+        .btn-wa { display: block; padding: 12px; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; text-align: center; margin-top: 10px; background: #8e44ad; }
+        .price { color: #8e44ad; font-size: 18px; font-weight: bold; margin-top: 5px; }
+        .badge { background: #f1c40f; color: #333; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; display: inline-block; margin-bottom: 8px; }
     </style>
 </head>
 <body>
@@ -21,31 +22,26 @@
     </div>
 
     <div class="container">
-        <h3 style="color: #2c3e50;">🙏 विशेष पूजा सेवाएं</h3>
-        <% if (poojas && poojas.length > 0) { %>
-            <% poojas.forEach(function(p) { %>
-                <div class="card" style="border-left-color: #27ae60;">
-                    <h3 style="margin:0;"><%= p.name %></h3>
-                    <div class="price">₹<%= p.price %></div>
-                    <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= p.name %> book karni hai." target="_blank" class="btn-wa">WhatsApp पर बुकिंग करें</a>
-                </div>
-            <% }); %>
-        <% } else { %>
-            <p>अभी कोई पूजा उपलब्ध नहीं है।</p>
-        <% } %>
-
-        <h3 style="color: #8e44ad; margin-top: 30px;">💎 प्रमाणित भाग्य रत्न</h3>
+        <p style="color: #666; font-size: 14px; margin-top: 0;">प्रमाणित भाग्य रत्न, सिद्ध रुद्राक्ष और पूजा सामग्री प्राप्त करें।</p>
+        
+        <h3 style="color: #8e44ad; border-bottom: 2px solid #8e44ad; padding-bottom: 5px; margin-top: 25px;">💎 भाग्य रत्न एवं रुद्राक्ष</h3>
+        
         <% if (stones && stones.length > 0) { %>
             <% stones.forEach(function(s) { %>
-                <div class="card" style="border-left-color: #8e44ad;">
+                <div class="card">
+                    <div class="badge">✔ 100% Certified</div>
                     <h3 style="margin:0;"><%= s.name %></h3>
-                    <p style="margin:5px 0; font-size: 13px;">🪐 ग्रह: <%= s.rulingPlanet %></p>
-                    <div class="price" style="color: #8e44ad;">₹<%= s.price %></div>
-                    <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= s.name %> kharidna hai." target="_blank" class="btn-wa" style="background: #8e44ad;">अभी खरीदें ➔</a>
+                    <p style="margin:5px 0; font-size: 13px; color: #555;">🪐 ग्रह/उपयोग: <%= s.rulingPlanet %></p>
+                    <div class="price">₹<%= s.price %></div>
+                    <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= s.name %> kharidna hai." target="_blank" class="btn-wa">अभी खरीदें ➔</a>
                 </div>
             <% }); %>
         <% } else { %>
-            <p>अभी कोई रत्न उपलब्ध नहीं है।</p>
+            <div style="text-align: center; padding: 40px 20px; background: white; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-top: 20px;">
+                <div style="font-size: 40px; margin-bottom: 10px;">📦</div>
+                <h4 style="margin: 0; color: #2c3e50;">स्टोर अपडेट हो रहा है</h4>
+                <p style="color: #777; font-size: 14px;">जल्द ही यहाँ सिद्ध रत्न, रुद्राक्ष और पूजा सामग्री उपलब्ध होगी।</p>
+            </div>
         <% } %>
     </div>
 </body>
