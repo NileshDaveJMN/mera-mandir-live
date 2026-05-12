@@ -8,10 +8,10 @@ const app = express();
 app.set('view engine', 'ejs');
 
 // ☁️ MongoDB Atlas Connection 
-const dbURL = "mongodb+srv://nilesh:vedic123@cluster0.xinsafe.mongodb.net/vedic_store_db?appName=Cluster0";
+
 const Booking = require('./models/Booking'); // 👈 यह नई लाइन जोड़ें
 
-mongoose.connect(dbURL)
+mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log("☁️ MongoDB Atlas se Jud gaye!"))
     .catch(err => console.error("❌ Connection Error:", err));
 
