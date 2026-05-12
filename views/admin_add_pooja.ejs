@@ -1,9 +1,46 @@
-<label>मन्दिर चुनें *</label>
-<select name="temple" required style="width: 100%; padding: 12px; border-radius: 8px; margin-bottom: 15px;">
-    <option value="">-- मन्दिर सिलेक्ट करें --</option>
-    <% if(temples && temples.length > 0) { %>
-        <% temples.forEach(t => { %>
-            <option value="<%= t._id %>"><%= t.name %></option>
-        <% }) %>
-    <% } %>
-</select>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>नयी पूजा जोड़ें - Admin</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 15px; }
+        .form-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 500px; margin: auto; margin-top: 20px; }
+        input, textarea, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+        label { font-weight: bold; color: #2c3e50; font-size: 14px; }
+        .btn-save { background: #27ae60; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 20px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2 style="margin-top:0; color: #27ae60;">➕ नयी पूजा जोड़ें</h2>
+        
+        <form action="/admin/add-pooja" method="POST">
+            
+            <label>मन्दिर चुनें *</label>
+            <select name="temple" required>
+                <option value="">-- मन्दिर सिलेक्ट करें --</option>
+                <% if(temples && temples.length > 0) { %>
+                    <% temples.forEach(t => { %>
+                        <option value="<%= t._id %>"><%= t.name %></option>
+                    <% }) %>
+                <% } %>
+            </select>
+
+            <label>पूजा/सेवा का नाम *</label>
+            <input type="text" name="name" placeholder="जैसे: रुद्राभिषेक, मंगला आरती" required>
+
+            <label>भेंट राशि (Price) ₹ *</label>
+            <input type="number" name="price" placeholder="501" required>
+
+            <label>विवरण (Description)</label>
+            <textarea name="description" rows="3" placeholder="इस पूजा के बारे में जानकारी लिखें..."></textarea>
+
+            <button type="submit" class="btn-save">पूजा सेव करें</button>
+        </form>
+        
+        <a href="/admin" style="display: block; text-align: center; margin-top: 15px; color: #7f8c8d; text-decoration: none;">← वापस एडमिन पैनल</a>
+    </div>
+</body>
+</html>
