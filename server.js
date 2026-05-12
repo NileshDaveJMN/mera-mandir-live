@@ -15,7 +15,7 @@ mongoose.connect(process.env.MONGO_URI)
     .catch(err => console.error("❌ Connection Error:", err));
 
 // ==========================================
-// 🏠 PUBLIC ROUTES (होम और मन्दिर पेज)
+// 🏠 PUBLIC ROUTES (होम और दर्शन)
 // ==========================================
 app.get('/', async (req, res) => {
     try {
@@ -23,9 +23,7 @@ app.get('/', async (req, res) => {
         const stones = await Gemstone.find();
         const temples = await Temple.find(); 
         res.render('index', { poojas, stones, temples }); 
-    } catch (err) {
-        res.send("Error: " + err);
-    }
+    } catch (err) { res.send("Error: " + err.message); }
 });
 
 app.get('/store', async (req, res) => {
@@ -33,19 +31,21 @@ app.get('/store', async (req, res) => {
         const poojas = await Pooja.find();
         const stones = await Gemstone.find();
         res.render('store', { poojas, stones }); 
-    } catch (err) {
-        res.send("Error: " + err);
-    }
+    } catch (err) { res.send("Error: " + err.message); }
 });
 
 app.get('/mandir/:slug', async (req, res) => {
     try {
         const temple = await Temple.findOne({ slug: req.params.slug });
         if (!temple) return res.status(404).send("मन्दिर नहीं मिला।");
-        const poojas = await Pooja.find({ temple: new RegExp(temple.name, 'i') });
+
+        // 🚀 BUG FIXED: अब RegExp से नहीं, सीधे ID से पूजा ढूंढेगा!
+        const poojas = await Pooja.find({ temple: temple._id });
+        
         res.render('temple_detail', { temple, poojas, currentLiveUrl: temple.liveVideoUrl });
     } catch (err) {
-        res.status(500).send("सर्वर एरर");
+        console.error(err);
+        res.status(500).send("सर्वर एरर: " + err.message); // अब एरर का असली कारण स्क्रीन पर दिखेगा
     }
 });
 
@@ -81,7 +81,7 @@ app.post('/book/:templeSlug', async (req, res) => {
 // 🛠️ ADMIN ROUTES (एडमिन पैनल)
 // ==========================================
 app.get('/admin', (req, res) => {
-    res.render('admin_dashboard'); // 🚀 अब HTML की जगह सीधे EJS फाइल लोड होगी
+    res.render('admin_dashboard'); // 🚀 HTML हटाकर EJS फाइल लिंक कर दी
 });
 
 app.get('/admin/bookings', async (req, res) => {
@@ -91,48 +91,92 @@ app.get('/admin/bookings', async (req, res) => {
     } catch (err) { res.send("Error: " + err.message); }
 });
 
-// --- मन्दिर मैनेज करना ---
+// --- मन्दिर मैनेजमेंट ---
 app.get('/admin/add-temple', (req, res) => res.render('admin_add_temple'));
-app.post('/admin/add-temple', async (req, res) => { /* Code Wahi Hai... */ });
+
+app.post('/admin/add-temple', async (req, res) => {
+    try {
+        const { name, location, history, timings, slug, images, liveVideoUrl, phone, vipDarshan, prasadDelivery, onlineDonation } = req.body;
+        const formattedSlug = slug.toLowerCase().replace(/ /g, '-').trim();
+        const imageList = images ? images.split(',').map(i => i.trim()) : [];
+        await Temple.create({ name, location, history, timings, slug: formattedSlug, images: imageList, liveVideoUrl: liveVideoUrl ? liveVideoUrl.trim() : "", contact: { phone }, servicesOptions: { vipDarshan: vipDarshan === 'true', prasadDelivery: prasadDelivery === 'true', onlineDonation: onlineDonation === 'true' } });
+        res.send("✅ मन्दिर जुड़ गया! <a href='/admin/manage-temples'>मैनेज करें</a>");
+    } catch (err) { res.send("Error: " + err.message); }
+});
+
 app.get('/admin/manage-temples', async (req, res) => {
-    const temples = await Temple.find().sort({ name: 1 });
-    res.render('admin_manage_temples', { temples });
+    try {
+        const temples = await Temple.find().sort({ name: 1 });
+        res.render('admin_manage_temples', { temples });
+    } catch (err) { res.send("Error: " + err.message); }
 });
+
 app.post('/admin/delete-temple/:id', async (req, res) => {
-    await Temple.findByIdAndDelete(req.params.id);
-    res.redirect('/admin/manage-temples');
+    try {
+        await Temple.findByIdAndDelete(req.params.id);
+        res.redirect('/admin/manage-temples');
+    } catch (err) { res.send("Delete Error: " + err.message); }
 });
-app.get('/admin/edit-temple/:slug', async (req, res) => { /* Code Wahi Hai... */ });
-app.post('/admin/edit-temple/:slug', async (req, res) => { /* Code Wahi Hai... */ });
 
-// --- पूजा मैनेज करना ---
+app.get('/admin/edit-temple/:slug', async (req, res) => {
+    try {
+        const temple = await Temple.findOne({ slug: req.params.slug });
+        if (!temple) return res.status(404).send("मन्दिर नहीं मिला।");
+        res.render('admin_edit_temple', { temple });
+    } catch (err) { res.status(500).send("सर्वर एरर"); }
+});
+
+app.post('/admin/edit-temple/:slug', async (req, res) => {
+    try {
+        const { name, location, history, timings, images, hotels, phone, vipDarshan, prasadDelivery, onlineDonation, liveVideoUrl, poojasData } = req.body;
+        const hotelList = hotels ? hotels.split(',').map(h => h.trim()) : [];
+        const imageList = images ? images.split(',').map(i => i.trim()).filter(i => i !== "") : [];
+        let poojaList = [];
+        if (poojasData) {
+            const lines = poojasData.split('\n');
+            lines.forEach(line => {
+                const parts = line.split('|');
+                if (parts.length === 3) poojaList.push({ name: parts[0].trim(), description: parts[1].trim(), price: Number(parts[2].trim()) });
+            });
+        }
+        await Temple.findOneAndUpdate({ slug: req.params.slug }, { name, location, history, timings, images: imageList, liveVideoUrl: liveVideoUrl ? liveVideoUrl.trim() : "", contact: { phone }, servicesOptions: { vipDarshan: vipDarshan === 'true', prasadDelivery: prasadDelivery === 'true', onlineDonation: onlineDonation === 'true' }, facilities: { hotels: hotelList }, poojas: poojaList });
+        res.send(`✅ मन्दिर अपडेट हो गया! <a href='/mandir/${req.params.slug}'>पेज देखें</a>`);
+    } catch (err) { res.send("Error: " + err.message); }
+});
+
+// --- पूजा मैनेजमेंट ---
 app.get('/admin/add-pooja', (req, res) => res.render('admin_add_pooja'));
+
 app.post('/admin/add-pooja', async (req, res) => {
-    await Pooja.create(req.body);
-    res.send("✅ पूजा जुड़ गई! <a href='/admin'>डैशबोर्ड पर जाएँ</a>");
+    try {
+        const { name, price, description, temple } = req.body;
+        await Pooja.create({ name, price, description, temple });
+        res.send("✅ पूजा जुड़ गई! <a href='/admin'>डैशबोर्ड पर जाएँ</a>");
+    } catch (err) { res.send("Error: " + err.message); }
 });
 
-// 🚀 नया रूट: पूजा लिस्ट दिखाना
 app.get('/admin/manage-poojas', async (req, res) => {
     try {
-        const poojas = await Pooja.find(); 
+        const poojas = await Pooja.find();
         res.render('admin_manage_poojas', { poojas });
-    } catch (err) { res.send("Error"); }
+    } catch (err) { res.send("Error: " + err.message); }
 });
 
-// 🚀 नया रूट: पूजा डिलीट करना
 app.post('/admin/delete-pooja/:id', async (req, res) => {
     try {
-        await Pooja.findByIdAndDelete(req.params.id); 
+        await Pooja.findByIdAndDelete(req.params.id);
         res.redirect('/admin/manage-poojas');
-    } catch (err) { res.send("Error"); }
+    } catch (err) { res.send("Error: " + err.message); }
 });
 
-// ==========================================
-// 📡 API & OTHERS
-// ==========================================
-app.get('/api/available-services', async (req, res) => { /* API Code... */ });
-app.post('/mandir/:slug/comment', async (req, res) => { /* Comment Code... */ });
+// --- अन्य ---
+app.post('/mandir/:slug/comment', async (req, res) => {
+    try {
+        const { userName, message } = req.body;
+        await Temple.findOneAndUpdate({ slug: req.params.slug }, { $push: { reviews: { userName, message } } });
+        res.redirect('/mandir/' + req.params.slug);
+    } catch (err) { res.send("Error: " + err.message); }
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`🚀 Server is running on port ${PORT}`));
