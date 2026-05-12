@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; padding: 20px; text-align: center; }
+        .dashboard-container { background: white; padding: 30px 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 400px; margin: auto; margin-top: 20px; }
+        h1 { color: #2c3e50; font-size: 24px; margin-bottom: 25px; margin-top: 0; }
+        .admin-btn { display: block; padding: 15px; margin: 15px 0; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .btn-bookings { background: #e74c3c; } 
+        .btn-temple { background: #3498db; }  
+        .btn-pooja { background: #27ae60; }   
+        .btn-manage-pooja { background: #8e44ad; } 
+        .btn-home { background: #7f8c8d; margin-top: 30px; } 
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h1>🛠️ एडमिन पैनल</h1>
+        <a href="/admin/bookings" class="admin-btn btn-bookings">📋 सभी बुकिंग्स देखें</a>
+        <a href="/admin/add-temple" class="admin-btn btn-temple">➕ नया मन्दिर जोड़ें</a>
+        <a href="/admin/manage-temples" class="admin-btn btn-temple" style="background: #2980b9;">🏛️ मन्दिर मैनेज / एडिट / डिलीट</a>
+        <a href="/admin/add-pooja" class="admin-btn btn-pooja">➕ नयी पूजा जोड़ें</a>
+        
+        <a href="/admin/manage-poojas" class="admin-btn btn-manage-pooja">🗑️ पूजा मैनेज / डिलीट करें</a>
+        
+        <a href="/" class="admin-btn btn-home">🏠 होम पेज पर जाएं</a>
+    </div>
+</body>
+</html>
