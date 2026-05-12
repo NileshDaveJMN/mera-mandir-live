@@ -59,6 +59,20 @@ app.get('/book-direct', (req, res) => {
     const temple = { name: itemType === 'Gemstone' ? "💎 वैदिक स्टोर" : "🕉️ वैदिक स्टोर", slug: "direct-booking" };
     res.render('booking_form', { temple, serviceName, price });
 });
+// 🚀 नया कोड: मन्दिर की बुकिंग का फॉर्म दिखाने के लिए
+app.get('/book/:templeSlug', async (req, res) => {
+    try {
+        const temple = await Temple.findOne({ slug: req.params.templeSlug });
+        if (!temple) return res.status(404).send("मन्दिर नहीं मिला।");
+        
+        const serviceName = req.query.service || "विशेष सेवा";
+        const price = req.query.price || 0;
+        
+        res.render('booking_form', { temple, serviceName, price });
+    } catch (err) {
+        res.status(500).send("Error: " + err.message);
+    }
+});
 
 app.post('/book/direct-booking', async (req, res) => {
     try {
