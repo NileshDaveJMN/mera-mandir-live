@@ -32,7 +32,15 @@
                 Certified <%= product.category %>
             </div>
             <h1><%= product.name %></h1>
-            <div class="price">₹<%= product.price %></div>
+                        <div class="price">
+                ₹<%= product.price %>
+                <% if(product.buyLink) { %>
+                    <span style="font-size: 13px; color: #e74c3c; font-weight: normal; display: block; margin-top: 5px;">
+                        * अमेज़न पर ताज़ा कीमत और ऑफर्स चेक करें (Price may vary)
+                    </span>
+                <% } %>
+            </div>
+
             
             <% if(product.rulingPlanet) { %>
                 <p><strong>🪐 ग्रह/लाभ:</strong> <%= product.rulingPlanet %></p>
@@ -47,9 +55,10 @@
     </div>
 
     <div class="buy-box">
-        <% if(product.buyLink) { %>
-            <a href="<%= product.buyLink %>" target="_blank" class="btn btn-external">Amazon से खरीदें ➔</a>
+                <% if(product.buyLink) { %>
+            <a href="<%= product.buyLink %>" target="_blank" class="btn btn-external">🛒 अमेज़न पर ताज़ा कीमत देखें ➔</a>
         <% } else { %>
+
             <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= product.name %> ke baare mein jaankari chahiye." target="_blank" class="btn btn-wa">WhatsApp पर ऑर्डर करें</a>
         <% } %>
     </div>
