@@ -9,6 +9,35 @@ const Product = require('./models/Product'); // 🚀 नया मॉडल ज�
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
+// ==========================================
+// 🔒 SECURE ADMIN AUTH (Environment Variables se)
+// ==========================================
+const adminAuth = (req, res, next) => {
+    const authHeader = req.headers.authorization || '';
+    const match = authHeader.match(/^Basic (.*)$/);
+    
+    if (!match) {
+        res.set('WWW-Authenticate', 'Basic realm="Admin Area"');
+        return res.status(401).send('🔒 Admin Login Required');
+    }
+    
+    const credentials = Buffer.from(match[1], 'base64').toString('utf-8').split(':');
+    const username = credentials[0];
+    const password = credentials[1];
+
+    // 🚀 Ab ye values Render ke Environment Variables se aayengi
+    const validUser = process.env.ADMIN_USERNAME; 
+    const validPass = process.env.ADMIN_PASSWORD;
+
+    if (username === validUser && password === validPass) {
+        return next();
+    } else {
+        res.set('WWW-Authenticate', 'Basic realm="Admin Area"');
+        return res.status(401).send('❌ Invalid ID or Password!');
+    }
+};
+
+app.use('/admin', adminAuth);
 
 // ☁️ MongoDB Atlas Connection 
 mongoose.connect(process.env.MONGO_URI)
