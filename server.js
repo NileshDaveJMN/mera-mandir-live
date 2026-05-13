@@ -27,17 +27,6 @@ app.get('/', async (req, res) => {
     } catch (err) { res.send("Error: " + err.message); }
 });
 
-// --- वैदिक स्टोर ---
-app.get('/store', async (req, res) => {
-    try {
-        const products = await Product.find().sort({ createdAt: -1 });
-        res.render('store', { stones: products }); // stones नाम इसलिए रखा है ताकि store.ejs में बदलाव न करना पड़े
-    } catch (err) {
-        res.status(500).send("Error: " + err.message);
-    }
-});
-
-
 app.get('/mandir/:slug', async (req, res) => {
     try {
         const temple = await Temple.findOne({ slug: req.params.slug });
@@ -95,6 +84,29 @@ app.post('/book/:templeSlug', async (req, res) => {
     } catch (err) { res.send("Error: " + err.message); }
 });
 
+// --- प्रोडक्ट मैनेजमेंट (Vedic Store) ---
+app.get('/admin/add-product', (req, res) => {
+    res.render('admin_add_product');
+});
+
+app.post('/admin/add-product', async (req, res) => {
+    try {
+        await Product.create(req.body);
+        res.redirect('/store');
+    } catch (err) {
+        res.status(500).send("Error: " + err.message);
+    }
+});
+
+// --- वैदिक स्टोर का पेज दिखाने के लिए ---
+app.get('/store', async (req, res) => {
+    try {
+        const products = await Product.find().sort({ createdAt: -1 });
+        res.render('store', { stones: products });
+    } catch (err) {
+        res.status(500).send("Error: " + err.message);
+    }
+});
 
 // ==========================================
 // 🛠️ ADMIN ROUTES (एडमिन पैनल)
@@ -195,18 +207,7 @@ app.post('/admin/delete-pooja/:id', async (req, res) => {
 });
 
 // --- प्रोडक्ट मैनेजमेंट (Vedic Store) ---
-app.get('/admin/add-product', (req, res) => {
-    res.render('admin_add_product');
-});
 
-app.post('/admin/add-product', async (req, res) => {
-    try {
-        await Product.create(req.body);
-        res.redirect('/store'); // प्रोडक्ट जुड़ते ही स्टोर पर जाकर देखें
-    } catch (err) {
-        res.status(500).send("Error: " + err.message);
-    }
-});
 
 // --- अन्य ---
 app.post('/mandir/:slug/comment', async (req, res) => {
