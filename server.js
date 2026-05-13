@@ -4,6 +4,7 @@ const Pooja = require('./models/Pooja');
 const Gemstone = require('./models/Gemstone');
 const Temple = require('./models/Temple'); 
 const Booking = require('./models/Booking');
+const Product = require('./models/Product'); // 🚀 नया मॉडल जोड़ा
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -26,13 +27,16 @@ app.get('/', async (req, res) => {
     } catch (err) { res.send("Error: " + err.message); }
 });
 
+// --- वैदिक स्टोर ---
 app.get('/store', async (req, res) => {
     try {
-        const poojas = await Pooja.find();
-        const stones = await Gemstone.find();
-        res.render('store', { poojas, stones }); 
-    } catch (err) { res.send("Error: " + err.message); }
+        const products = await Product.find().sort({ createdAt: -1 });
+        res.render('store', { stones: products }); // stones नाम इसलिए रखा है ताकि store.ejs में बदलाव न करना पड़े
+    } catch (err) {
+        res.status(500).send("Error: " + err.message);
+    }
 });
+
 
 app.get('/mandir/:slug', async (req, res) => {
     try {
@@ -188,6 +192,20 @@ app.post('/admin/delete-pooja/:id', async (req, res) => {
         await Pooja.findByIdAndDelete(req.params.id);
         res.redirect('/admin/manage-poojas');
     } catch (err) { res.send("Error: " + err.message); }
+});
+
+// --- प्रोडक्ट मैनेजमेंट (Vedic Store) ---
+app.get('/admin/add-product', (req, res) => {
+    res.render('admin_add_product');
+});
+
+app.post('/admin/add-product', async (req, res) => {
+    try {
+        await Product.create(req.body);
+        res.redirect('/store'); // प्रोडक्ट जुड़ते ही स्टोर पर जाकर देखें
+    } catch (err) {
+        res.status(500).send("Error: " + err.message);
+    }
 });
 
 // --- अन्य ---
