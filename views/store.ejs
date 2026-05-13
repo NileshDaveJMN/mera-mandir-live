@@ -33,7 +33,8 @@
                     <h3 style="margin:0;"><%= s.name %></h3>
                     <p style="margin:5px 0; font-size: 13px; color: #555;">🪐 ग्रह/उपयोग: <%= s.rulingPlanet %></p>
                     <div class="price">₹<%= s.price %></div>
-                    <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= s.name %> kharidna hai." target="_blank" class="btn-wa">अभी खरीदें ➔</a>
+                    
+                    <a href="/product/<%= s.slug %>" class="btn-wa">विवरण देखें ➔</a>
                 </div>
             <% }); %>
         <% } else { %>

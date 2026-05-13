@@ -106,6 +106,22 @@ app.get('/product/:slug', async (req, res) => {
     } catch (err) { res.status(500).send("Error: " + err.message); }
 });
 
+// --- प्रोडक्ट डिलीट करने का पेज दिखाना ---
+app.get('/admin/manage-products', async (req, res) => {
+    try {
+        const products = await Product.find().sort({ createdAt: -1 });
+        res.render('admin_manage_products', { products });
+    } catch (err) { res.status(500).send("Error: " + err.message); }
+});
+
+// --- प्रोडक्ट को डेटाबेस से डिलीट करना ---
+app.post('/admin/delete-product/:id', async (req, res) => {
+    try {
+        await Product.findByIdAndDelete(req.params.id);
+        res.redirect('/admin/manage-products');
+    } catch (err) { res.status(500).send("Error: " + err.message); }
+});
+
 
 // --- वैदिक स्टोर का पेज दिखाने के लिए ---
 app.get('/store', async (req, res) => {
