@@ -23,9 +23,13 @@
                     <strong style="font-size: 16px;"><%= p.name %></strong>
                     <p style="margin: 5px 0; color: #777; font-size: 13px;">₹<%= p.price %> | <%= p.category %></p>
                 </div>
-                <form action="/admin/delete-product/<%= p._id %>" method="POST" onsubmit="return confirm('क्या आप वाकई इस प्रोडक्ट को हमेशा के लिए हटाना चाहते हैं?')">
-                    <button type="submit" style="background: #e74c3c; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">Delete</button>
-                </form>
+                          <div style="display: flex; gap: 10px;">
+                    <a href="/admin/edit-product/<%= p._id %>" style="background: #f39c12; color: white; border: none; padding: 8px 12px; border-radius: 4px; text-decoration: none; font-weight: bold;">Edit</a>
+                    <form action="/admin/delete-product/<%= p._id %>" method="POST" onsubmit="return confirm('क्या आप वाकई इस प्रोडक्ट को हमेशा के लिए हटाना चाहते हैं?')">
+                        <button type="submit" style="background: #e74c3c; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">Delete</button>
+                    </form>
+                </div>
+
             </div>
         <% }) %>
     <% } else { %>

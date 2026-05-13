@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - Admin</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; }
+        .form-card { background: white; padding: 20px; border-radius: 12px; max-width: 500px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 5px solid #f39c12; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-save { background: #f39c12; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="form-card">
+        <h2 style="color: #f39c12; margin-top:0;">✏️ प्रोडक्ट एडिट करें</h2>
+        <form action="/admin/edit-product/<%= product._id %>" method="POST">
+            
+            <label>Product Ka Naam *</label>
+            <input type="text" name="name" value="<%= product.name %>" required>
+
+            <label>Category (Shreni) *</label>
+            <select name="category" required>
+                <option value="Rudraksha" <%= product.category === 'Rudraksha' ? 'selected' : '' %>>Rudraksha</option>
+                <option value="Gemstone" <%= product.category === 'Gemstone' ? 'selected' : '' %>>Gemstone (Ratna)</option>
+                <option value="Yantra" <%= product.category === 'Yantra' ? 'selected' : '' %>>Yantra / Pooja Samagri</option>
+            </select>
+
+            <label>Price (₹) *</label>
+            <input type="number" name="price" value="<%= product.price %>" required>
+
+            <label>Grah / Upyog</label>
+            <input type="text" name="rulingPlanet" value="<%= product.rulingPlanet || '' %>">
+
+            <label>Photo URL</label>
+            <input type="url" name="image" value="<%= product.image || '' %>">
+
+            <label>🔗 Third-Party Buy Link</label>
+            <input type="url" name="buyLink" value="<%= product.buyLink || '' %>">
+
+            <label>Description</label>
+            <textarea name="description" rows="4"><%= product.description || '' %></textarea>
+
+            <button type="submit" class="btn-save">Update Product</button>
+        </form>
+        <a href="/admin/manage-products" style="display: block; text-align: center; margin-top: 15px; color: #7f8c8d; text-decoration: none;">← Cancel</a>
+    </div>
+</body>
+</html>

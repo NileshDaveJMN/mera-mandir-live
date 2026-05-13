@@ -122,6 +122,25 @@ app.post('/admin/delete-product/:id', async (req, res) => {
     } catch (err) { res.status(500).send("Error: " + err.message); }
 });
 
+// --- प्रोडक्ट एडिट करने का पेज दिखाना ---
+app.get('/admin/edit-product/:id', async (req, res) => {
+    try {
+        const product = await Product.findById(req.params.id);
+        if (!product) return res.status(404).send("Product nahi mila");
+        res.render('admin_edit_product', { product });
+    } catch (err) { res.status(500).send("Error: " + err.message); }
+});
+
+// --- प्रोडक्ट को डेटाबेस में अपडेट करना ---
+app.post('/admin/edit-product/:id', async (req, res) => {
+    try {
+        const productData = req.body;
+        // अगर नाम बदला है तो नया Slug भी बना देते हैं
+        productData.slug = req.body.name.toLowerCase().split(' ').join('-');
+        await Product.findByIdAndUpdate(req.params.id, productData);
+        res.redirect('/admin/manage-products');
+    } catch (err) { res.status(500).send("Error: " + err.message); }
+});
 
 // --- वैदिक स्टोर का पेज दिखाने के लिए ---
 app.get('/store', async (req, res) => {
