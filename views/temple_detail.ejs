@@ -39,13 +39,13 @@
             <img src="https://images.unsplash.com/photo-1544015759-24765353e34b?auto=format&fit=crop&w=800&q=80" style="width: 100%; height: 250px; object-fit: cover;">
         <% } %>
     </div>
-<div class="video-container">
-    <iframe width="100%" height="250" src="https://www.youtube.com/embed/cwwNlQXs26g" frameborder="0" allowfullscreen></iframe>
-</div>
 
-<div style="background-color: #fff3cd; color: #856404; padding: 12px; margin-top: 10px; border-left: 5px solid #ffc107; font-size: 13px; border-radius: 5px; line-height: 1.5;">
-    ⚠️ <strong>नोट:</strong> यह वीडियो केवल भक्तों की सही जानकारी और मार्गदर्शन के लिए साझा किया गया है। पंडित जी से बुकिंग, मुहूर्त या पैसों के लेन-देन में हमारे पोर्टल का कोई कमिशन या जिम्मेदारी नहीं है। कृपया भक्त अपने विवेक से संपर्क करें।
-</div>
+    <% if (temple.liveVideoUrl && temple.liveVideoUrl.includes('cwwNlQXs26g')) { %>
+        <div style="background-color: #fff3cd; color: #856404; padding: 12px; margin-top: 10px; border-left: 5px solid #ffc107; font-size: 13px; border-radius: 5px; line-height: 1.5;">
+            ⚠️ <strong>नोट:</strong> यह वीडियो केवल भक्तों की सही जानकारी और मार्गदर्शन के लिए साझा किया गया है। पंडित जी से बुकिंग, मुहूर्त या पैसों के लेन-देन में हमारे पोर्टल का कोई कमिशन या जिम्मेदारी नहीं है। कृपया भक्त अपने विवेक से संपर्क करें।
+        </div>
+    <% } %>
+
 
     <div class="tab-bar">
         <button class="tab-btn active" onclick="openTab('info', this)">विवरण</button>
