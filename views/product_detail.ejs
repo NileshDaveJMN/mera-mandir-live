@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> - वैदिक स्टोर</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #f4f7f6; }
+        .nav { background: #fff; padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #ddd; position: sticky; top:0; z-index:100; }
+        .container { max-width: 600px; margin: auto; background: #fff; min-height: 100vh; }
+        .product-img { width: 100%; height: 350px; object-fit: cover; background: #eee; }
+        .content { padding: 20px; }
+        .price { font-size: 24px; color: #8e44ad; font-weight: bold; margin: 10px 0; }
+        .desc { line-height: 1.6; color: #444; font-size: 15px; }
+        .buy-box { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 15px; border-top: 1px solid #ddd; display: flex; gap: 10px; max-width: 600px; margin: auto; }
+        .btn { flex: 1; padding: 15px; border-radius: 8px; text-align: center; text-decoration: none; font-weight: bold; }
+        .btn-wa { background: #25D366; color: white; }
+        .btn-external { background: #8e44ad; color: white; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/store" style="text-decoration: none; font-size: 24px; color: #333; margin-right: 15px;">⬅</a>
+        <h3 style="margin: 0;"><%= product.name %></h3>
+    </div>
+
+    <div class="container">
+        <img src="<%= product.image || 'https://via.placeholder.com/400x400?text=Vedic+Product' %>" class="product-img">
+        
+        <div class="content">
+            <div style="background: #f1c40f; color: #333; padding: 4px 10px; border-radius: 4px; display: inline-block; font-size: 12px; font-weight: bold;">
+                Certified <%= product.category %>
+            </div>
+            <h1><%= product.name %></h1>
+            <div class="price">₹<%= product.price %></div>
+            
+            <% if(product.rulingPlanet) { %>
+                <p><strong>🪐 ग्रह/लाभ:</strong> <%= product.rulingPlanet %></p>
+            <% } %>
+
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+            
+            <h3>📖 विवरण और लाभ</h3>
+            <div class="desc"><%= product.description || 'इस प्रोडक्ट के लाभ और जानकारी जल्द ही अपडेट की जाएगी।' %></div>
+            
+            <div style="height: 100px;"></div> </div>
+    </div>
+
+    <div class="buy-box">
+        <% if(product.buyLink) { %>
+            <a href="<%= product.buyLink %>" target="_blank" class="btn btn-external">Amazon से खरीदें ➔</a>
+        <% } else { %>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= product.name %> ke baare mein jaankari chahiye." target="_blank" class="btn btn-wa">WhatsApp पर ऑर्डर करें</a>
+        <% } %>
+    </div>
+</body>
+</html>

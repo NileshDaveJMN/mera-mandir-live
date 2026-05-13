@@ -91,12 +91,21 @@ app.get('/admin/add-product', (req, res) => {
 
 app.post('/admin/add-product', async (req, res) => {
     try {
-        await Product.create(req.body);
+        const productData = req.body;
+        // 🚀 नाम से Slug बनाना
+        productData.slug = req.body.name.toLowerCase().split(' ').join('-');
+        await Product.create(productData);
         res.redirect('/store');
-    } catch (err) {
-        res.status(500).send("Error: " + err.message);
-    }
+    } catch (err) { res.status(500).send("Error: " + err.message); }
 });
+app.get('/product/:slug', async (req, res) => {
+    try {
+        const product = await Product.findOne({ slug: req.params.slug });
+        if (!product) return res.status(404).send("Product nahi mila");
+        res.render('product_detail', { product });
+    } catch (err) { res.status(500).send("Error: " + err.message); }
+});
+
 
 // --- वैदिक स्टोर का पेज दिखाने के लिए ---
 app.get('/store', async (req, res) => {
