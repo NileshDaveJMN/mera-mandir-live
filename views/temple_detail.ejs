@@ -10,16 +10,44 @@
         
         /* 🚀 यह कोड वीडियो को ऊपर चिपका कर रखेगा */
         .sticky-video-wrapper { position: sticky; top: 56px; z-index: 99; background: #000; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
-        
         .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0; }
+        
         .tab-bar { display: flex; background: #fff; border-bottom: 1px solid #ddd; }
         .tab-btn { flex: 1; padding: 15px; border: none; background: none; font-weight: bold; color: #777; cursor: pointer; }
         .tab-btn.active { color: #d35400; border-bottom: 3px solid #d35400; }
         .tab-content { display: none; padding: 20px; }
         .tab-content.active { display: block; }
+        
         .card { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .btn-book { background: #27ae60; color: #fff; padding: 10px; border-radius: 5px; border: none; font-weight: bold; width: 100%; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+
+        /* 🚀 मन्दिर इतिहास का नया आकर्षक डिज़ाइन */
+        .history-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin: 15px 0;
+            border-top: 4px solid #d35400;
+        }
+        .history-heading {
+            color: #d35400;
+            font-size: 20px;
+            font-weight: 800; /* एकदम डार्क और बोल्ड */
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 10px;
+        }
+        .history-text {
+            font-size: 15.5px;
+            line-height: 1.8; /* लाइनों के बीच खुली जगह */
+            color: #2c3e50; /* डार्क नेवी ब्लू/ग्रे, जो आँखों को चुभता नहीं */
+            font-weight: 600; /* टेक्स्ट को हल्का सा बोल्ड (Medium Bold) करेगा */
+            text-align: justify; /* अखबार की तरह दोनों तरफ से बराबर */
+            white-space: pre-wrap; /* जादुई कोड: एडमिन पैनल में दिए गए 'Enter' को यहाँ पैराग्राफ बना देगा */
+        }
     </style>
 </head>
 <body>
@@ -46,6 +74,11 @@
         </div>
     <% } %>
 
+    <div style="padding: 10px 15px; background: #fff; border-bottom: 1px solid #eee;">
+        <a href="https://api.whatsapp.com/send?text=🙏 जय श्री महाकाल! दर्शन करें <%= temple.name %> के। अभी क्लिक करें: https://mera-mandir-live.onrender.com/mandir/<%= temple.slug %>" target="_blank" style="display: block; text-align: center; background: #25D366; color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(37,211,102,0.3);">
+            <span style="font-size: 18px; margin-right: 5px;">📲</span> WhatsApp पर अपनों को भेजें
+        </a>
+    </div>
 
     <div class="tab-bar">
         <button class="tab-btn active" onclick="openTab('info', this)">विवरण</button>
@@ -53,10 +86,10 @@
     </div>
 
     <div id="info" class="tab-content active">
-        <div class="card">
-            <h3>📜 मन्दिर इतिहास</h3>
-            <p style="line-height: 1.6;"><%= temple.history || 'इस मन्दिर का इतिहास जल्द ही अपडेट किया जाएगा।' %></p>
-            <p><strong>🕒 दर्शन का समय:</strong> <%= temple.timings || 'उपलब्ध नहीं' %></p>
+        <div class="history-card">
+            <h3 class="history-heading">📜 मन्दिर इतिहास</h3>
+            <div class="history-text"><%= temple.history || 'इस मन्दिर का इतिहास जल्द ही अपडेट किया जाएगा।' %></div>
+            <p style="margin-top: 15px; font-size: 15px; color: #2c3e50;"><strong>🕒 दर्शन का समय:</strong> <%= temple.timings || 'उपलब्ध नहीं' %></p>
         </div>
     </div>
 
@@ -84,12 +117,13 @@
             <a href="/store" style="display: block; text-align: center; background: #8e44ad; color: white; padding: 10px; border-radius: 5px; text-decoration: none; margin-top: 10px;">स्टोर पर जाएँ ➔</a>
         </div>
     </div>
-<div style="text-align: center; background: #fdf2e9; padding: 15px; margin: 20px auto; max-width: 500px; border-radius: 8px; border: 1px dashed #e67e22; color: #d35400;">
-    <p style="margin: 0; font-size: 15px; font-weight: bold;">
-        👁️ अब तक <span style="font-size: 22px; color: #c0392b;"><%= locals.totalViews || 1101 %>+</span> भक्तों ने हमारे पोर्टल के माध्यम से दर्शन एवं मार्गदर्शन प्राप्त किया है।
-    </p>
-    <p style="margin: 5px 0 0 0; font-size: 12px; color: #7f8c8d;">महाकाल की कृपा आप पर बनी रहे 🙏</p>
-</div>
+
+    <div style="text-align: center; background: #fdf2e9; padding: 15px; margin: 20px auto; max-width: 500px; border-radius: 8px; border: 1px dashed #e67e22; color: #d35400;">
+        <p style="margin: 0; font-size: 15px; font-weight: bold;">
+            👁️ अब तक <span style="font-size: 22px; color: #c0392b;"><%= locals.totalViews || 1101 %>+</span> भक्तों ने हमारे पोर्टल के माध्यम से दर्शन एवं मार्गदर्शन प्राप्त किया है।
+        </p>
+        <p style="margin: 5px 0 0 0; font-size: 12px; color: #7f8c8d;">महाकाल की कृपा आप पर बनी रहे 🙏</p>
+    </div>
 
     <script>
         function openTab(tabName, btn) {
