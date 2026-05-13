@@ -10,6 +10,35 @@ const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 // ==========================================
+// 👁️ VISITOR COUNTER (भक्तों की गिनती)
+// ==========================================
+const counterSchema = new mongoose.Schema({ views: { type: Number, default: 1101 } });
+const Counter = mongoose.model('Counter', counterSchema);
+
+app.use(async (req, res, next) => {
+    // हम एडमिन पैनल की गिनती नहीं करेंगे, सिर्फ पब्लिक पेजों की करेंगे
+    if (req.originalUrl === '/' || req.originalUrl.startsWith('/mandir') || req.originalUrl.startsWith('/store')) {
+        try {
+            let tracker = await Counter.findOne();
+            if (!tracker) {
+                // अगर डेटाबेस में काउंटर नहीं है, तो 1101 से शुरू करो
+                tracker = await Counter.create({ views: 1101 }); 
+            } else {
+                tracker.views += 1; // हर बार पेज खुलने पर 1 बढ़ा दो
+                await tracker.save();
+            }
+            // इस गिनती को सभी EJS पेजों पर भेजने के लिए
+            res.locals.totalViews = tracker.views; 
+        } catch (err) {
+            console.log("Counter Error:", err);
+            res.locals.totalViews = 1101;
+        }
+    }
+    next();
+});
+// ==========================================
+
+// ==========================================
 // 🔒 SECURE ADMIN AUTH (Environment Variables se)
 // ==========================================
 const adminAuth = (req, res, next) => {
