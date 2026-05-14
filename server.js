@@ -308,6 +308,34 @@ app.post('/admin/delete-pooja/:id', async (req, res) => {
     } catch (err) { res.send("Error: " + err.message); }
 });
 
+// ==========================================
+// 🗺️ AUTOMATIC SITEMAP (Google SEO के लिए)
+// ==========================================
+app.get('/sitemap.xml', async (req, res) => {
+    try {
+        const temples = await Temple.find();
+        
+        let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+        xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+        
+        // 1. होम पेज और स्टोर का लिंक
+        xml += `  <url>\n    <loc>https://mera-mandir-live.onrender.com/</loc>\n    <priority>1.0</priority>\n  </url>\n`;
+        xml += `  <url>\n    <loc>https://mera-mandir-live.onrender.com/store</loc>\n    <priority>0.9</priority>\n  </url>\n`;
+        
+        // 2. सभी मन्दिरों के डायनामिक लिंक
+        temples.forEach(t => {
+            xml += `  <url>\n    <loc>https://mera-mandir-live.onrender.com/mandir/${t.slug}</loc>\n    <priority>0.8</priority>\n  </url>\n`;
+        });
+        
+        xml += `</urlset>`;
+        
+        res.header('Content-Type', 'text/xml');
+        res.send(xml);
+    } catch (err) {
+        res.status(500).send("Sitemap Error");
+    }
+});
+
 // --- प्रोडक्ट मैनेजमेंट (Vedic Store) ---
 
 

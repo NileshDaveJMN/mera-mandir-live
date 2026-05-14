@@ -3,7 +3,20 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
     <meta charset="UTF-8">
-    <title><%= temple.name %> - त्रिकाल दर्शन</title>
+    <title>
+        <meta name="description" content="श्री <%= temple.name %> के लाइव दर्शन करें, मन्दिर का इतिहास जानें और ऑनलाइन विशेष शांति पूजा बुक करें।">
+    <meta name="keywords" content="<%= temple.name %>, Live Darshan, Online Pooja, Vedic Store, Jyotirlinga, Trikal Darshan">
+    
+    <meta property="og:title" content="🙏 <%= temple.name %> - लाइव दर्शन एवं पूजा">
+    <meta property="og:description" content="घर बैठे <%= temple.name %> के लाइव दर्शन करें और अपना वैदिक मार्गदर्शन प्राप्त करें। यहाँ क्लिक करें ➔">
+    <% if (temple.images && temple.images.length > 0) { %>
+        <meta property="og:image" content="<%= temple.images[0] %>">
+    <% } else { %>
+        <meta property="og:image" content="https://images.unsplash.com/photo-1544015759-24765353e34b?auto=format&fit=crop&w=800&q=80">
+    <% } %>
+    <meta property="og:type" content="website">
+
+    <%= temple.name %> - त्रिकाल दर्शन</title>
     <style>
         body { font-family: sans-serif; margin: 0; padding: 0; background: #f4f7f6; }
         .navbar-back { background: #fff; padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #ddd; position: sticky; top:0; z-index:100; height: 25px; }
