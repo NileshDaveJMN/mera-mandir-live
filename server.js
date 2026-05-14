@@ -1,4 +1,26 @@
 const express = require('express');
+// ==========================================
+// 🕵️ ADVANCED LOGGER (Live User Activity Tracker)
+// ==========================================
+app.use((req, res, next) => {
+    // 1. Indian Time nikalna
+    const time = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    
+    // 2. User ka IP Address nikalna (Render par asli IP 'x-forwarded-for' me aata hai)
+    const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'Unknown IP';
+    
+    // 3. User ka Device/Browser nikalna
+    const userAgent = req.headers['user-agent'] || 'Unknown Device';
+    
+    // 4. Sirf zaruri pejon ko log karna (CSS/Images ko ignore karna)
+    if (!req.originalUrl.includes('.') && !req.originalUrl.startsWith('/admin')) {
+        console.log(`[🕒 ${time}] 👤 IP: ${ip.split(',')[0]} | 🎯 Action: ${req.method} ${req.originalUrl} | 📱 Device: ${userAgent.substring(0, 30)}...`);
+    }
+    
+    next(); // Code ko aage badhne do
+});
+// ==========================================
+
 const mongoose = require('mongoose');
 const Pooja = require('./models/Pooja');
 const Gemstone = require('./models/Gemstone');
