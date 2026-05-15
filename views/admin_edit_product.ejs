@@ -38,6 +38,9 @@
             <label>🔗 Third-Party Buy Link</label>
             <input type="url" name="buyLink" value="<%= product.buyLink || '' %>">
 
+            <label style="color: #e65100; font-weight: bold;">📄 विधि PDF का नाम (ऑप्शनल)</label>
+            <input type="text" name="pdfFile" value="<%= product.pdfFile || '' %>" placeholder="Jaise: pukhraj_vidhi.pdf" style="border: 1px solid #ffcc80; background: #fff3e0;">
+
             <label>Description</label>
             <textarea name="description" rows="4"><%= product.description || '' %></textarea>
 
