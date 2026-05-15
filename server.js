@@ -8,6 +8,7 @@ const Booking = require('./models/Booking');
 const Product = require('./models/Product'); // 🚀 नया मॉडल जोड़ा
 
 const app = express();
+app.use('/static', express.static('public'));
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: true }));
 // ==========================================
