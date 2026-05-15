@@ -32,7 +32,8 @@
                 Certified <%= product.category %>
             </div>
             <h1><%= product.name %></h1>
-                        <div class="price">
+            
+            <div class="price">
                 ₹<%= product.price %>
                 <% if(product.buyLink) { %>
                     <span style="font-size: 13px; color: #e74c3c; font-weight: normal; display: block; margin-top: 5px;">
@@ -41,24 +42,36 @@
                 <% } %>
             </div>
 
-            
             <% if(product.rulingPlanet) { %>
                 <p><strong>🪐 ग्रह/लाभ:</strong> <%= product.rulingPlanet %></p>
             <% } %>
 
+            <% if(product.pdfFile) { %>
+            <div style="background: #fff9f0; border: 1px dashed #e65100; border-radius: 8px; padding: 15px; margin-top: 20px; text-align: center;">
+                <h4 style="color: #bf360c; font-size: 16px; margin: 0 0 10px 0;">
+                    ✨ रत्न धारण एवं स्वयं सिद्ध विधि
+                </h4>
+                <p style="font-size: 13px; color: #5d4037; margin: 0 0 15px 0;">
+                    वैदिक शास्त्रों के अनुसार इस रत्न को धारण करने का सही समय, मंत्र और विधि यहाँ से प्राप्त करें।
+                </p>
+                <a href="/static/pdfs/<%= product.pdfFile %>" download class="btn" style="background: #e65100; color: white; padding: 10px 15px; font-size: 14px; display: inline-block;">
+                    📥 धारण विधि PDF डाउनलोड करें
+                </a>
+            </div>
+            <% } %>
             <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
             
             <h3>📖 विवरण और लाभ</h3>
             <div class="desc"><%= product.description || 'इस प्रोडक्ट के लाभ और जानकारी जल्द ही अपडेट की जाएगी।' %></div>
             
-            <div style="height: 100px;"></div> </div>
+            <div style="height: 100px;"></div> 
+        </div>
     </div>
 
     <div class="buy-box">
-                <% if(product.buyLink) { %>
+        <% if(product.buyLink) { %>
             <a href="<%= product.buyLink %>" target="_blank" class="btn btn-external">🛒 अमेज़न पर ताज़ा कीमत देखें ➔</a>
         <% } else { %>
-
             <a href="https://wa.me/91XXXXXXXXXX?text=Jay Shri Mahakal, Mujhe <%= product.name %> ke baare mein jaankari chahiye." target="_blank" class="btn btn-wa">WhatsApp पर ऑर्डर करें</a>
         <% } %>
     </div>

@@ -7,7 +7,8 @@ const gemstoneSchema = new mongoose.Schema({
     weight: String, // Jaise '5.25 Ratti'
     benefit: String,
     image: String,
-    category: { type: String, default: 'Gemstone' }
+    category: { type: String, default: 'Gemstone' },
+    pdfFile: String // 🚀 Naya field PDF file ke naam ke liye
 });
 
 module.exports = mongoose.model('Gemstone', gemstoneSchema);
