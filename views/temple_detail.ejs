@@ -52,7 +52,8 @@
     <div class="sticky-video-wrapper">
         <% if (temple.liveVideoUrl && temple.liveVideoUrl.trim() !== '') { %>
             <div class="video-container">
-                <iframe src="<%= temple.liveVideoUrl %>" allowfullscreen></iframe>
+                <iframe src="<%= temple.liveVideoUrl %>?autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
             </div>
         <% } else if (temple.images && temple.images.length > 0) { %>
             <img src="<%= temple.images[0] %>" style="width: 100%; height: 250px; object-fit: cover;">
