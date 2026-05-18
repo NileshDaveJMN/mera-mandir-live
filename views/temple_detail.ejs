@@ -21,46 +21,26 @@
         body { font-family: sans-serif; margin: 0; padding: 0; background: #f4f7f6; }
         .navbar-back { background: #fff; padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #ddd; position: sticky; top:0; z-index:100; height: 25px; }
         
-        /* 🚀 यह कोड वीडियो को ऊपर चिपका कर रखेगा */
+        /* 🚀 Sticky Video Wrapper */
         .sticky-video-wrapper { position: sticky; top: 56px; z-index: 99; background: #000; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
         .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0; }
         
-        .tab-bar { display: flex; background: #fff; border-bottom: 1px solid #ddd; }
-        .tab-btn { flex: 1; padding: 15px; border: none; background: none; font-weight: bold; color: #777; cursor: pointer; }
+        /* 🚀 Scrollable Tab Bar for Mobile */
+        .tab-bar { display: flex; background: #fff; border-bottom: 1px solid #ddd; overflow-x: auto; white-space: nowrap; }
+        .tab-bar::-webkit-scrollbar { display: none; } /* Hide scrollbar for clean look */
+        .tab-btn { flex: 1; min-width: 100px; padding: 15px 10px; border: none; background: none; font-weight: bold; color: #777; cursor: pointer; font-size: 14px; }
         .tab-btn.active { color: #d35400; border-bottom: 3px solid #d35400; }
-        .tab-content { display: none; padding: 20px; }
+        .tab-content { display: none; padding: 15px; }
         .tab-content.active { display: block; }
         
         .card { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .btn-book { background: #27ae60; color: #fff; padding: 10px; border-radius: 5px; border: none; font-weight: bold; width: 100%; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
 
-        /* 🚀 मन्दिर इतिहास का नया आकर्षक डिज़ाइन */
-        .history-card {
-            background: #ffffff;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            margin: 15px 0;
-            border-top: 4px solid #d35400;
-        }
-        .history-heading {
-            color: #d35400;
-            font-size: 20px;
-            font-weight: 800; /* एकदम डार्क और बोल्ड */
-            margin-top: 0;
-            margin-bottom: 15px;
-            border-bottom: 1px dashed #ccc;
-            padding-bottom: 10px;
-        }
-        .history-text {
-            font-size: 15.5px;
-            line-height: 1.8; /* लाइनों के बीच खुली जगह */
-            color: #2c3e50; /* डार्क नेवी ब्लू/ग्रे, जो आँखों को चुभता नहीं */
-            font-weight: 600; /* टेक्स्ट को हल्का सा बोल्ड (Medium Bold) करेगा */
-            text-align: justify; /* अखबार की तरह दोनों तरफ से बराबर */
-            white-space: pre-wrap; /* जादुई कोड: एडमिन पैनल में दिए गए 'Enter' को यहाँ पैराग्राफ बना देगा */
-        }
+        /* History Card */
+        .history-card { background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 15px; border-top: 4px solid #d35400; }
+        .history-heading { color: #d35400; font-size: 20px; font-weight: 800; margin-top: 0; margin-bottom: 15px; border-bottom: 1px dashed #ccc; padding-bottom: 10px; }
+        .history-text { font-size: 15.5px; line-height: 1.8; color: #2c3e50; font-weight: 600; text-align: justify; white-space: pre-wrap; }
     </style>
 </head>
 <body>
@@ -82,32 +62,45 @@
     </div>
 
     <% if (temple.liveVideoUrl && temple.liveVideoUrl.includes('cwwNlQXs26g')) { %>
-        <div style="background-color: #fff3cd; color: #856404; padding: 12px; margin-top: 10px; border-left: 5px solid #ffc107; font-size: 13px; border-radius: 5px; line-height: 1.5;">
-            ⚠️ <strong>नोट:</strong> यह वीडियो केवल भक्तों की सही जानकारी और मार्गदर्शन के लिए साझा किया गया है। पंडित जी से बुकिंग, मुहूर्त या पैसों के लेन-देन में हमारे पोर्टल का कोई कमिशन या जिम्मेदारी नहीं है। कृपया भक्त अपने विवेक से संपर्क करें।
+        <div style="background-color: #fff3cd; color: #856404; padding: 12px; margin: 10px; border-left: 5px solid #ffc107; font-size: 13px; border-radius: 5px; line-height: 1.5;">
+            ⚠️ <strong>नोट:</strong> यह वीडियो केवल भक्तों की सही जानकारी और मार्गदर्शन के लिए साझा किया गया है।
         </div>
     <% } %>
 
-    <div style="padding: 10px 15px; background: #fff; border-bottom: 1px solid #eee;">
-        <a href="https://api.whatsapp.com/send?text=🙏 जय श्री महाकाल! दर्शन करें <%= temple.name %> के। अभी क्लिक करें: https://mera-mandir-live.onrender.com/mandir/<%= temple.slug %>" target="_blank" style="display: block; text-align: center; background: #25D366; color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(37,211,102,0.3);">
-            <span style="font-size: 18px; margin-right: 5px;">📲</span> WhatsApp पर अपनों को भेजें
-        </a>
-    </div>
-
     <div class="tab-bar">
-        <button class="tab-btn active" onclick="openTab('info', this)">विवरण</button>
-        <button class="tab-btn" onclick="openTab('pooja', this)">सेवाएं</button>
+        <button class="tab-btn active" onclick="openTab('info', this)">📜 विवरण</button>
+        <button class="tab-btn" onclick="openTab('gallery', this)">📸 गैलरी</button>
+        <button class="tab-btn" onclick="openTab('pooja', this)">🙏 सेवाएं</button>
+        <button class="tab-btn" onclick="openTab('community', this)">🤝 भक्त मंडल</button>
     </div>
 
     <div id="info" class="tab-content active">
         <div class="history-card">
-            <h3 class="history-heading">📜 मन्दिर इतिहास</h3>
+            <h3 class="history-heading">मन्दिर इतिहास</h3>
             <div class="history-text"><%= temple.history || 'इस मन्दिर का इतिहास जल्द ही अपडेट किया जाएगा।' %></div>
             <p style="margin-top: 15px; font-size: 15px; color: #2c3e50;"><strong>🕒 दर्शन का समय:</strong> <%= temple.timings || 'उपलब्ध नहीं' %></p>
+        </div>
+        
+        <a href="https://api.whatsapp.com/send?text=🙏 जय श्री महाकाल! दर्शन करें <%= temple.name %> के। अभी क्लिक करें: https://mera-mandir-live.onrender.com/mandir/<%= temple.slug %>" target="_blank" style="display: block; text-align: center; background: #25D366; color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; box-shadow: 0 4px 6px rgba(37,211,102,0.3); margin-top: 10px;">
+            <span style="font-size: 18px; margin-right: 5px;">📲</span> WhatsApp पर शेयर करें
+        </a>
+    </div>
+
+    <div id="gallery" class="tab-content">
+        <h3 style="color: #d35400; margin-top: 0; border-bottom: 2px solid #ddd; padding-bottom: 5px;">📸 मन्दिर गैलरी</h3>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+            <% if(temple.images && temple.images.length > 0) { %>
+                <% temple.images.forEach(img => { %>
+                    <img src="<%= img.trim() %>" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <% }) %>
+            <% } else { %>
+                <p style="grid-column: span 2; text-align: center; color: #777;">अभी कोई फोटो उपलब्ध नहीं है।</p>
+            <% } %>
         </div>
     </div>
 
     <div id="pooja" class="tab-content">
-        <h3>🙏 ऑनलाइन पूजा बुकिंग</h3>
+        <h3 style="color: #d35400; margin-top: 0;">🙏 ऑनलाइन पूजा बुकिंग</h3>
         
         <% if(poojas && poojas.length > 0) { %>
             <% poojas.forEach(p => { %>
@@ -125,9 +118,35 @@
             <p style="text-align: center; color: #e74c3c;">अभी कोई पूजा उपलब्ध नहीं है।</p>
         <% } %>
 
-        <div class="card" style="background: #fdf2f2; border-left: 4px solid #8e44ad; margin-top: 30px;">
+        <div class="card" style="background: #fdf2f2; border-left: 4px solid #8e44ad; margin-top: 20px;">
             <h4 style="margin:0; color: #8e44ad;">💎 वैदिक स्टोर</h4>
             <a href="/store" style="display: block; text-align: center; background: #8e44ad; color: white; padding: 10px; border-radius: 5px; text-decoration: none; margin-top: 10px;">स्टोर पर जाएँ ➔</a>
+        </div>
+    </div>
+
+    <div id="community" class="tab-content">
+        <h3 style="color: #d35400; margin-top: 0;">🤝 भक्त मंडल</h3>
+        
+        <div class="card" style="background: #fff9f0; border: 1px solid #ffcc80;">
+            <h4 style="margin-top: 0; margin-bottom: 10px; color: #bf360c;">🙏 अपने विचार या अनुभव साझा करें</h4>
+            <form action="/mandir/<%= temple.slug %>/comment" method="POST">
+                <input type="text" name="userName" placeholder="आपका नाम" required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+                <textarea name="message" placeholder="जय श्री महाकाल..." required style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;" rows="3"></textarea>
+                <button type="submit" style="background: #e65100; color: white; border: none; padding: 10px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; width: 100%;">पोस्ट करें</button>
+            </form>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <% if(temple.reviews && temple.reviews.length > 0) { %>
+                <% temple.reviews.slice().reverse().forEach(review => { %>
+                    <div style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 4px solid #3498db;">
+                        <strong style="color: #2c3e50;"><%= review.userName %></strong>
+                        <p style="margin: 5px 0 0 0; color: #555; font-size: 14px;"><%= review.message %></p>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <p style="color: #777; text-align: center;">अभी कोई संदेश नहीं है। सबसे पहले जयकारा लगाएं!</p>
+            <% } %>
         </div>
     </div>
 
@@ -135,7 +154,6 @@
         <p style="margin: 0; font-size: 15px; font-weight: bold;">
             👁️ अब तक <span style="font-size: 22px; color: #c0392b;"><%= locals.totalViews || 1101 %>+</span> भक्तों ने हमारे पोर्टल के माध्यम से दर्शन एवं मार्गदर्शन प्राप्त किया है।
         </p>
-        <p style="margin: 5px 0 0 0; font-size: 12px; color: #7f8c8d;">महाकाल की कृपा आप पर बनी रहे 🙏</p>
     </div>
 
     <script>
@@ -143,8 +161,10 @@
             var i, content, tabs;
             content = document.getElementsByClassName("tab-content");
             for (i = 0; i < content.length; i++) content[i].classList.remove("active");
+            
             tabs = document.getElementsByClassName("tab-btn");
             for (i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+            
             document.getElementById(tabName).classList.add("active");
             btn.classList.add("active");
         }
